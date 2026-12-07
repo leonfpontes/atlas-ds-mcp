@@ -19,6 +19,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ### Changed
 
+- The hook in the README starts with `cd "$CLAUDE_PROJECT_DIR"`, so npx uses the project's version from any subfolder; the pre-commit and CI lines use `xargs -0 -r` and skip the check when no screen changed.
 - `validate_screen` answers `<Label>` with the native `<label htmlFor>`, since Atlas has no Label component; it used to suggest Badge.
 - The `validate_screen` tool description lists the usage rules, so the agent knows what the check covers.
 

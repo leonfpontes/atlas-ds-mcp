@@ -94,7 +94,7 @@ screen with issues can't slip through. Add this to `.claude/settings.json` in yo
         "hooks": [
           {
             "type": "command",
-            "command": "npx -y @leonfpontes/design-system-mcp validate",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && npx -y @leonfpontes/design-system-mcp validate",
             "timeout": 60
           }
         ]
@@ -107,14 +107,16 @@ screen with issues can't slip through. Add this to `.claude/settings.json` in yo
 After Claude writes or edits a `.jsx` or `.tsx` file, the hook checks that file. If it finds
 issues, Claude gets each one with the line, the rule and the fix, fixes the file, and the check
 runs again on that edit. Other files are skipped, and a clean screen adds nothing to the chat.
+The hook starts from the project folder (`$CLAUDE_PROJECT_DIR`, which Claude Code sets), so npx
+uses the version the project installed even when the agent is working in a subfolder.
 
 The same command checks files by name and exits 1 when it finds issues:
 
 ```bash
 npx -y @leonfpontes/design-system-mcp validate app/orders/page.tsx    # one screen
 npx -y @leonfpontes/design-system-mcp validate --fix app/orders/page.tsx    # fix what has one answer
-git diff --cached --name-only -z --diff-filter=ACM -- '*.tsx' '*.jsx' | xargs -0 npx -y @leonfpontes/design-system-mcp validate   # pre-commit
-git ls-files -z '*.tsx' '*.jsx' | xargs -0 npx -y @leonfpontes/design-system-mcp validate --format github   # CI
+git diff --cached --name-only -z --diff-filter=ACM -- '*.tsx' '*.jsx' | xargs -0 -r npx -y @leonfpontes/design-system-mcp validate   # pre-commit
+git ls-files -z '*.tsx' '*.jsx' | xargs -0 -r npx -y @leonfpontes/design-system-mcp validate --format github   # CI
 ```
 
 `--fix` changes only what has one right answer: a hex color equal to the value of one token, and an
@@ -125,7 +127,7 @@ with its fix, for the agent or for you. The hook only reports; it never changes 
 shows on the pull request next to the line. In a workflow it is one step, with no extra action:
 
 ```yaml
-- run: git ls-files -z '*.tsx' '*.jsx' | xargs -0 npx -y @leonfpontes/design-system-mcp validate --format github
+- run: git ls-files -z '*.tsx' '*.jsx' | xargs -0 -r npx -y @leonfpontes/design-system-mcp validate --format github
 ```
 
 ## What validate_screen checks

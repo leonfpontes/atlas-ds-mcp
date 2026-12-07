@@ -47,7 +47,12 @@ const settings = () => JSON.parse(block('README.md', 'json', HEADING)) as { hook
 
 let project: string
 let shims: string
-const env = () => ({ ...process.env, PATH: `${shims}${path.delimiter}${process.env.PATH}` })
+// Claude Code sets CLAUDE_PROJECT_DIR for every hook; the command runs from there.
+const env = () => ({
+  ...process.env,
+  CLAUDE_PROJECT_DIR: project,
+  PATH: `${shims}${path.delimiter}${process.env.PATH}`,
+})
 const sh = (command: string, stdin = '') =>
   spawnSync('sh', ['-c', command], {
     cwd: project,
@@ -87,7 +92,11 @@ describe('the hook settings in the README', () => {
     for (const tool of ['Edit', 'Write', 'MultiEdit']) expect(tool).toMatch(matcher)
     for (const tool of ['Read', 'Bash', 'Grep', 'NotebookEdit']) expect(tool).not.toMatch(matcher)
     expect(hook!.hooks).toEqual([
-      { type: 'command', command: `npx -y ${PACKAGE} validate`, timeout: expect.any(Number) },
+      {
+        type: 'command',
+        command: `cd "$CLAUDE_PROJECT_DIR" && npx -y ${PACKAGE} validate`,
+        timeout: expect.any(Number),
+      },
     ])
   })
 

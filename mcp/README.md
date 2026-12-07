@@ -28,7 +28,7 @@ can't skip it, and it never changes the file. Add this to `.claude/settings.json
         "hooks": [
           {
             "type": "command",
-            "command": "npx -y @leonfpontes/design-system-mcp validate",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && npx -y @leonfpontes/design-system-mcp validate",
             "timeout": 60
           }
         ]

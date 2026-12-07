@@ -36,7 +36,9 @@ describe('evals/cases-rules.json', () => {
   })
 
   it('names rules that the manifest writes down', () => {
-    const manifest = JSON.parse(readFileSync(path.resolve(here, '../../mcp/data/manifest.json'), 'utf8')) as {
+    const manifest = JSON.parse(
+      readFileSync(path.resolve(here, '../../packages/ui/atlas.manifest.json'), 'utf8'),
+    ) as {
       rules: { id: string }[]
     }
     const written = manifest.rules.map((r) => r.id)
