@@ -188,6 +188,31 @@ claude-haiku-5-5 · n = 20 prompts × 3 runs · run 2026-11-26 · Atlas v0.1.0 �
 
 Reproduce with `ANTHROPIC_API_KEY=… pnpm eval`, then `pnpm readme`.
 
+### 0.5.0: the usage rules, on two models, before `--fix`
+
+The table above is the 0.1.0 grade (4 checks). For 0.5.0 the same harness graded every screen
+with all 12 rules, as the model wrote it, before `validate --fix`: the 20 official cases and 16
+cases written so that the usual way of building the screen breaks a usage rule.
+
+| Cases · model                | Without Atlas: valid | Breaks a new rule | Lookups only: valid | Full server: first draft | Full server: final |
+| ---------------------------- | -------------------: | ----------------: | ------------------: | -----------------------: | -----------------: |
+| 20 official · Haiku 5.5 ×3   |                23.3% |              6.7% |                 95% |                    96.7% |               100% |
+| 16 rule cases · Haiku 5.5 ×3 |                10.4% |             37.5% |               95.8% |                    93.8% |               100% |
+| 16 rule cases · Opus 5.5 ×1  |                   0% |             31.3% |                   — |                     100% |               100% |
+
+- Without Atlas the new rules caught `borders-not-shadows`, `no-pills`, `amber-means-example` and
+  `confirm-destructive`. With the full server no final screen broke any of the 12.
+- `--fix` corrected 0 issues: every fixed color the models wrote was a Tailwind palette class, which
+  has no single token, and no screen imported Atlas internals. The rest is left to the agent, with
+  the fix in each message.
+- Claude Code with the server and the [validate hook](#run-the-check-on-every-edit-claude-code-hook),
+  Haiku 5.5, 20 screens × 3 runs: a shipped file that nothing checked in 0 of 60 sessions with the
+  hook, 2 of 60 without it. Both setups shipped 100% valid screens.
+
+Details, costs ($6.25 for the rules, $0.99 for the hook) and limits:
+[rules-0.5.0/summary.md](evals/results/rules-0.5.0/summary.md),
+[claude-code/summary.md](evals/results/claude-code/summary.md).
+
 ## Limits
 
 What a check can't see, written down so nobody trusts it for more than it does:
@@ -210,6 +235,11 @@ What a check can't see, written down so nobody trusts it for more than it does:
 - **`--fix` changes two things only:** a hex equal to one token, and an internal import. A color
   two tokens share (`#0b5cad` is `primary` and `info`), palette classes and every usage rule stay
   suggestions for the agent.
+- **The 0.5.0 evaluation is small:** Opus 5.5 ran once on the 16 rule cases only. On those
+  cases 5 of the 8 new rules never fired, because the models already followed them, so the run
+  says nothing about how well those 5 catch a mistake; the unit tests and the calibration do.
+  The rule cases were written to provoke mistakes: their rates are not how often real screens
+  break the rules.
 - **The rules assume shadcn/ui names** (`Button`, `DialogContent`, the `success`, `warning` and
   `info` variants).
 

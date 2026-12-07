@@ -12,6 +12,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 - `validate --fix` writes only the fixes with one answer: a hex equal to the value of one token, and an internal Atlas import replaced by its public line. It prints what it fixed and what is left; the hook never writes.
 - `validate --format github` prints GitHub Actions annotations (`::error file=…,line=…`) for a CI step, with no extra action.
 - Calibration test: the reference screens pass with 0 issues, and of the 195 evaluation screens valid under 0.4.0 only one is flagged (a hand-made card with `shadow-sm`, confirmed by reading it). Each rule has failing and passing cases, guarded by mutants.
+- Evaluation of the usage rules, before `--fix` (`evals/results/rules-0.5.0/`): Haiku 5.5 on the 20 official cases and 16 rule cases (3 runs), Opus 5.5 on the rule cases (1 run). Without Atlas 6.7% (official) and 31–37.5% (rule cases) of screens break a new rule; with the full server 0%. `--fix` corrected 0: the models wrote palette classes, not token hexes. The Claude Code hook measurement (`evals/results/claude-code/`): a shipped file nothing checked in 0 of 60 sessions with the hook, 2 of 60 without.
+- `--fix` keeps an aliased import (`Button as SaveButton`).
 - Docs: the rule table and the limits in the README, ADR 0006, `docs/API.md`, and the Storybook page "validate_screen rules" with all 12 rules, the two left out and `--fix`.
 - `@leonfpontes/atlas-ui` and `@leonfpontes/atlas-tokens` 0.5.0: no component or token changes; the three packages keep one version.
 
