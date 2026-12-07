@@ -316,5 +316,11 @@ writeFileSync(
     `${MODEL} (effort ${EFFORT}) in ${claudeVersion}, Atlas v${meta.atlasVersion}, ${cases.length} screens × ${runs} runs, prompt ${meta.promptVersion}, $${totalCostUsd} in total${stoppedEarly ? ', stopped early' : ''}. Numbers are over every session; ± is the standard deviation between runs.`,
   ),
 )
+try {
+  const written = ['summary.json', 'summary.md'].map((f) => path.join(out, f))
+  execFileSync('pnpm', ['exec', 'prettier', '--write', ...written], { cwd: REPO_ROOT, stdio: 'ignore' })
+} catch {
+  console.error('prettier did not run; run pnpm format before you commit the results.')
+}
 console.log(`wrote ${path.relative(REPO_ROOT, out)}/summary.md · $${totalCostUsd}`)
 process.exit(stoppedEarly ? 2 : 0)
