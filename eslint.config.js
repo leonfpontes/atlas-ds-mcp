@@ -12,6 +12,7 @@ export default tseslint.config(
       'playwright-report',
       'test-results',
       'evals/results/screens',
+      'evals/results/claude-code/screens',
     ],
   },
   {

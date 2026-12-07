@@ -20,6 +20,7 @@
     "smoke": "pnpm --filter @leonfpontes/design-system-mcp smoke",
     "mcp": "pnpm --filter @leonfpontes/design-system-mcp start",
     "eval": "pnpm --filter @leonfpontes/design-system-mcp... --filter atlas-evals build && pnpm --filter atlas-evals eval",
+    "eval:claude-code": "pnpm --filter @leonfpontes/design-system-mcp... --filter atlas-evals build && pnpm --filter atlas-evals eval:claude-code",
     "storybook": "pnpm --filter @leonfpontes/atlas-ui storybook",
     "build-storybook": "pnpm --filter @leonfpontes/atlas-ui build-storybook",
     "readme": "UPDATE_README=1 vitest run site/src/lib/readme.test.ts",
