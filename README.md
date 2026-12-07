@@ -157,7 +157,8 @@ narrow: [ADR 0006](docs/adr/0006-usage-rules-and-fix.md).
 (`packages/ui/atlas.manifest.json`, format in [docs/API.md](docs/API.md#manifest)) and the tokens
 (`packages/tokens/tokens.json`, W3C DTCG). Replace them with your company's in a fork and the
 tools, the rules and `--fix` follow. A system built on shadcn/ui fits best: the usage rules expect
-its component names and the `success`, `warning` and `info` variants.
+its component names and the `success`, `warning` and `info` variants. Loading them without a fork,
+in the stable W3C format, is designed in [issue #16](https://github.com/leonfpontes/atlas-ds-mcp/issues/16).
 
 ## Evaluation: the lookups do the work, validate_screen is the safety net
 
