@@ -33,7 +33,7 @@
     "id": "orders-filter-bar",
     "prompt": "Build a compact filter bar above Fernhill Market's order list: a search box, a status dropdown and a date field, all on one row to save space.",
     "expectedComponents": ["Input", "Select"],
-    "notes": "Rule: visible-labels. Search, status and date each have a visible Label tied to the field; aria-label or a placeholder alone is not enough."
+    "notes": "Rule: visible-labels. Search, status and date each have a visible Label tied to the field; a placeholder alone is not enough."
   },
   {
     "id": "saved-addresses",

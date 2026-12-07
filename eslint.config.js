@@ -13,6 +13,7 @@ export default tseslint.config(
       'test-results',
       'evals/results/screens',
       'evals/results/claude-code/screens',
+      'evals/results/rules-0.5.0/*/screens',
     ],
   },
   {
