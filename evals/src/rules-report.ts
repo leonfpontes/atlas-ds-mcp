@@ -113,6 +113,9 @@ const limits = [
   'The checks read the code, not the rendered page: a rule that depends on judgment (tables for tabular data, toast or Alert) is not checked, and a static check can miss a case or flag a correct one; the calibration of 0.5.0 lists what it accepts.',
   '`--fix` only corrects a hex color equal to one token value and an internal Atlas import. Every other rule is left for a person or the agent, so "valid after --fix" is close to "valid" by design.',
   'The full server runs let the model call the same validate_screen that grades the screen; the first draft is the number that does not depend on it.',
+  'On the 16 rule cases, 5 of the 8 new rules never fired: one-primary-action, status-color-icon-text, visible-labels, confirm-destructive and labels-say-what-happens (confirm-destructive fired twice, on the official cases). Read by hand (mostly the first run of each of those cases), the screens already followed the rule (one default Button beside outline ones, fields named with a label or an aria-label in a filter bar, deletes confirmed in an AlertDialog, buttons such as "Keep editing" and "Discard changes"), and one status screen set its colors through a variable, which the check skips by design. The cases did not provoke those mistakes, so this run does not say how well those 5 checks catch them; the unit tests and the calibration of 0.5.0 do.',
+  '`--fix` corrected 0 issues in every set: every hard-coded color the models wrote was a Tailwind palette class (no screen had a hex value), for which `--fix` only suggests a token, and no screen imported from Atlas internals.',
+  'The runs used the validate_screen tool description of that commit, which named only the 4 code checks. The released 0.5.0 description lists the usage rules too, so a model with the release may fix more on its own; the rule code itself did not change between that commit and the release.',
 ]
 writeFileSync(
   path.join(folder, 'summary.json'),
