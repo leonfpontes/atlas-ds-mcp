@@ -33,13 +33,13 @@ flowchart LR
   server -- "issues: line · rule · fix" --> agent
 ```
 
-| Tool              | Returns                                                           |
-| ----------------- | ----------------------------------------------------------------- |
-| `list_components` | Every component with a one-line summary and its import line       |
-| `get_component`   | Props, variants, examples, do and don't, and the rules that apply |
-| `list_tokens`     | Tokens with the CSS variable, Tailwind classes, light and dark    |
-| `search_usage`    | Usage rules that match a question                                 |
-| `validate_screen` | Issues in a JSX or TSX file, each with a line, a rule and a fix   |
+| Tool              | Returns                                                            |
+| ----------------- | ------------------------------------------------------------------ |
+| `list_components` | Every component with a one-line summary and its import line        |
+| `get_component`   | Props, variants, examples, do and don't, and the rules that apply  |
+| `list_tokens`     | Tokens with the CSS variable, Tailwind classes, light and dark     |
+| `search_usage`    | Usage rules that match a question                                  |
+| `validate_screen` | Issues in a JSX or TSX file (12 rules), each with a line and a fix |
 
 All five only read. The server answers from the same data as the Storybook docs. Contracts:
 [docs/API.md](docs/API.md).
@@ -112,9 +112,52 @@ The same command checks files by name and exits 1 when it finds issues:
 
 ```bash
 npx -y @leonfpontes/design-system-mcp validate app/orders/page.tsx    # one screen
+npx -y @leonfpontes/design-system-mcp validate --fix app/orders/page.tsx    # fix what has one answer
 git diff --cached --name-only -z --diff-filter=ACM -- '*.tsx' '*.jsx' | xargs -0 npx -y @leonfpontes/design-system-mcp validate   # pre-commit
-git ls-files -z '*.tsx' '*.jsx' | xargs -0 npx -y @leonfpontes/design-system-mcp validate   # CI
+git ls-files -z '*.tsx' '*.jsx' | xargs -0 npx -y @leonfpontes/design-system-mcp validate --format github   # CI
 ```
+
+`--fix` changes only what has one right answer: a hex color equal to the value of one token, and an
+internal Atlas import, which gets its public line. It prints what it fixed and what is left, each
+with its fix, for the agent or for you. The hook only reports; it never changes the file.
+
+`--format github` prints each issue as a GitHub Actions annotation (`::error file=…,line=…`), so it
+shows on the pull request next to the line. In a workflow it is one step, with no extra action:
+
+```yaml
+- run: git ls-files -z '*.tsx' '*.jsx' | xargs -0 npx -y @leonfpontes/design-system-mcp validate --format github
+```
+
+## What validate_screen checks
+
+Four rules about the code, and 8 of the 12 usage rules of the manifest. Each issue has a line, the
+rule id and a fix. The file is parsed, not matched with regular expressions, and a rule stays
+silent when a value is dynamic (`variant={v}`, a spread, a branch of a condition).
+
+| Rule id                   | Flags                                                                             |
+| ------------------------- | --------------------------------------------------------------------------------- |
+| `hard-coded-color`        | Hex, `rgb()` or named colors, and Tailwind palette classes, instead of a token    |
+| `unknown-component`       | A component Atlas doesn't have, or one from another UI library                    |
+| `invalid-prop`            | A variant or size the component doesn't accept (`<Badge variant="green">`)        |
+| `internal-import`         | An import from Atlas internals or straight from Radix                             |
+| `one-primary-action`      | Two default (primary) buttons side by side                                        |
+| `status-color-icon-text`  | A status Badge with no words; a status Alert without its icon or its words        |
+| `visible-labels`          | An Input, Textarea or Select named only by its placeholder, or by nothing         |
+| `confirm-destructive`     | A destructive Button that acts on one click, outside a Dialog                     |
+| `borders-not-shadows`     | A shadow on a surface (`shadow-*`, `drop-shadow-*`, `boxShadow`)                  |
+| `no-pills`                | `rounded-full` on a control or a badge, or on any element with horizontal padding |
+| `amber-means-example`     | Example data not marked in amber, or the warning color used as decoration         |
+| `labels-say-what-happens` | A button whose whole text is OK, Okay, Submit, Yes, No, Click here, Click or Here |
+
+Not checked: `tables-for-data` and `toast-confirms-alert-explains`. Both depend on what the content
+means, so a rule would guess; `search_usage` still teaches them. Why 10 of 12, and why `--fix` is
+narrow: [ADR 0006](docs/adr/0006-usage-rules-and-fix.md).
+
+**Your own design system.** The server reads two files: the component manifest
+(`packages/ui/atlas.manifest.json`, format in [docs/API.md](docs/API.md#manifest)) and the tokens
+(`packages/tokens/tokens.json`, W3C DTCG). Replace them with your company's in a fork and the
+tools, the rules and `--fix` follow. A system built on shadcn/ui fits best: the usage rules expect
+its component names and the `success`, `warning` and `info` variants.
 
 ## Evaluation: the lookups do the work, validate_screen is the safety net
 
@@ -144,6 +187,29 @@ claude-haiku-5-5 · n = 20 prompts × 3 runs · run 2026-11-26 · Atlas v0.1.0 �
 
 Reproduce with `ANTHROPIC_API_KEY=… pnpm eval`, then `pnpm readme`.
 
+## Limits
+
+What a check can't see, written down so nobody trusts it for more than it does:
+
+- **2 of the 12 usage rules are not checked:** `tables-for-data` and `toast-confirms-alert-explains`
+  need to know what the content means.
+- **The rules read static code.** A dynamic value (`variant={v}`, a spread, a class name built in a
+  variable outside `className`, a branch of a condition) makes a rule stay silent rather than
+  guess. A screen can pass and still break a rule at runtime.
+- **The usage rules are narrow on purpose,** so a valid screen doesn't fail:
+  - `one-primary-action` compares buttons under the same parent only, not across a whole page;
+  - `visible-labels` accepts `aria-label`, which screen readers read but people don't see;
+  - `status-color-icon-text` asks a Badge for words, not for an icon;
+  - `amber-means-example` catches example data not marked in amber, and amber backgrounds,
+    borders and gradients outside a Badge, an Alert or an icon; a warning Badge used as
+    decoration ("New") passes;
+  - `labels-say-what-happens` knows a short English list (OK, Submit, Click here…).
+- **`--fix` changes two things only:** a hex equal to one token, and an internal import. A color
+  two tokens share (`#0b5cad` is `primary` and `info`), palette classes and every usage rule stay
+  suggestions for the agent.
+- **The rules assume shadcn/ui names** (`Button`, `DialogContent`, the `success`, `warning` and
+  `info` variants).
+
 ## Decisions
 
 - **shadcn/ui as the base, themed only by variables.** Atlas adds a theme and the variants
@@ -153,9 +219,11 @@ Reproduce with `ANTHROPIC_API_KEY=… pnpm eval`, then `pnpm readme`.
   [ADR 0001](docs/adr/0001-pnpm-shadcn-tmcp.md) · [ADR 0002](docs/adr/0002-package-names-and-layout.md)
 - **tmcp for the server:** the same server object serves stdio and a Fetch `Request` on a
   serverless function. [ADR 0001](docs/adr/0001-pnpm-shadcn-tmcp.md)
-- **Four fixed rule ids for `validate_screen`** (`hard-coded-color`, `unknown-component`,
-  `invalid-prop`, `internal-import`), shared by the tool and the evaluation.
-  [ADR 0003](docs/adr/0003-validate-screen.md)
+- **Public rule ids for `validate_screen`**, shared by the tool and the evaluation: four about the
+  code since 0.1.0, and since 0.5.0 the manifest's own ids for 8 usage rules.
+  [ADR 0003](docs/adr/0003-validate-screen.md) · [ADR 0006](docs/adr/0006-usage-rules-and-fix.md)
+- **`--fix` changes only what has one answer;** the rest stays a suggestion, and the hook never
+  writes. [ADR 0006](docs/adr/0006-usage-rules-and-fix.md)
 - **Controls are 40 px, 44 px on touch;** status is always color, icon shape and a word.
   [docs/DESIGN.md](docs/DESIGN.md)
 

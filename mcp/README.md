@@ -9,12 +9,15 @@ npx -y @leonfpontes/design-system-mcp --check   # Atlas MCP ready · … · 5 to
 ```
 
 Five read-only tools: `list_components`, `get_component`, `list_tokens`, `search_usage` and
-`validate_screen` (hard-coded colors, unknown components, invalid props and internal imports, each
-with a line, a rule id and a fix). stdio by default; `--http` serves `http://127.0.0.1:8000/mcp`.
+`validate_screen`, which checks 12 rules (hard-coded colors, unknown components, invalid props,
+internal imports and 8 usage rules, such as one primary action and visible labels), each issue
+with a line, a rule id and a fix. stdio by default; `--http` serves `http://127.0.0.1:8000/mcp`.
 
 The same check runs without MCP: `npx -y @leonfpontes/design-system-mcp validate page.tsx` prints
-each issue with the line, the rule and the fix, and exits 1 when it finds any. As a Claude Code
-hook it runs after every edit, so the agent can't skip it. Add this to `.claude/settings.json`:
+each issue with the line, the rule and the fix, and exits 1 when it finds any. `--fix` changes
+only what has one answer (a hex equal to one token, an internal import); `--format github`
+prints annotations for a CI step. As a Claude Code hook it runs after every edit, so the agent
+can't skip it, and it never changes the file. Add this to `.claude/settings.json`:
 
 ```json
 {

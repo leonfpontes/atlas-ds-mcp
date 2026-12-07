@@ -4,6 +4,22 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [0.5.0] · 2026-12-07
+
+### Added
+
+- `@leonfpontes/design-system-mcp` 0.5.0: `validate_screen` checks 8 usage rules of the manifest, under their own ids: `one-primary-action`, `status-color-icon-text`, `visible-labels`, `confirm-destructive`, `borders-not-shadows`, `no-pills`, `amber-means-example` and `labels-say-what-happens`. With the four checks of 0.1.0 it covers 10 of the 12 rules; `tables-for-data` and `toast-confirms-alert-explains` depend on what the content means and stay unchecked ([ADR 0006](docs/adr/0006-usage-rules-and-fix.md)). A rule stays silent when a value is dynamic.
+- `validate --fix` writes only the fixes with one answer: a hex equal to the value of one token, and an internal Atlas import replaced by its public line. It prints what it fixed and what is left; the hook never writes.
+- `validate --format github` prints GitHub Actions annotations (`::error file=…,line=…`) for a CI step, with no extra action.
+- Calibration test: the reference screens pass with 0 issues, and of the 195 evaluation screens valid under 0.4.0 only one is flagged (a hand-made card with `shadow-sm`, confirmed by reading it). Each rule has failing and passing cases, guarded by mutants.
+- Docs: the rule table and the limits in the README, ADR 0006, `docs/API.md`, and the Storybook page "validate_screen rules" with all 12 rules, the two left out and `--fix`.
+- `@leonfpontes/atlas-ui` and `@leonfpontes/atlas-tokens` 0.5.0: no component or token changes; the three packages keep one version.
+
+### Changed
+
+- `validate_screen` answers `<Label>` with the native `<label htmlFor>`, since Atlas has no Label component; it used to suggest Badge.
+- The `validate_screen` tool description lists the usage rules, so the agent knows what the check covers.
+
 ## [0.4.0] · 2026-12-07
 
 ### Added

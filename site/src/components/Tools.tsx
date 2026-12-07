@@ -1,4 +1,4 @@
-import { COMPONENTS_SAMPLE } from '../lib/atlas-facts'
+import { COMPONENTS_SAMPLE, RULE_COUNT } from '../lib/atlas-facts'
 import { LINKS } from '../lib/links'
 import { Section, SectionHead } from './Section'
 
@@ -7,7 +7,11 @@ const TOOLS = [
   ['get_component', 'Props, variants, examples and the import line', '{ import, variants: 6, props: 4 }'],
   ['list_tokens', 'Tokens by type, with light and dark values', '--primary · #0B5CAD · #6FA8F5'],
   ['search_usage', "Usage rules: do and don't", '"One primary button per view"'],
-  ['validate_screen', 'Issues in a JSX or TSX file, with line and rule', 'line 7 · hard-coded-color'],
+  [
+    'validate_screen',
+    `Issues in a JSX or TSX file: ${RULE_COUNT} rules, each with line and fix`,
+    'line 7 · hard-coded-color',
+  ],
 ] as const
 
 export function Tools() {

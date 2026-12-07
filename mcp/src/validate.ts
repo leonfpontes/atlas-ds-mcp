@@ -1,6 +1,7 @@
-// validate_screen: reads a JSX or TSX file and reports the four mistakes coding
-// agents make with a design system. Each issue has a line, a rule id and a fix
-// the agent can apply. Rule ids are public (docs/API.md); renaming one is breaking.
+// validate_screen: reads a JSX or TSX file and reports the mistakes coding agents make with a
+// design system: four about the code (colors, components, props, imports) and the usage rules of
+// the manifest that the file alone can show (usage-rules.ts). Each issue has a line, a rule id and
+// a fix the agent can apply. Rule ids are public (docs/API.md); renaming one is breaking.
 //
 // The file is parsed, not matched with regular expressions, so an order number
 // like "#1042" in the text is never mistaken for a color.
