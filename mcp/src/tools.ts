@@ -7,7 +7,7 @@ import * as v from 'valibot'
 
 import type { DesignSystemData } from './data.js'
 import { importLine, type ComponentEntry } from './manifest.js'
-import { RULE_IDS, validateScreen } from './validate.js'
+import { fixScreen, RULE_IDS, validateScreen } from './validate.js'
 
 export const TOOL_NAMES = [
   'list_components',
@@ -365,7 +365,14 @@ export function searchUsage(
   return { count: scored.length, rules: scored }
 }
 
+const tokenColors = (data: DesignSystemData) =>
+  themeColors(data.tokens).map((c) => ({ name: c.name, light: c.light, dark: c.dark }))
+
 export function runValidateScreen(data: DesignSystemData, code: string) {
-  const colors = themeColors(data.tokens).map((c) => ({ name: c.name, light: c.light, dark: c.dark }))
-  return validateScreen(code, data.manifest, colors)
+  return validateScreen(code, data.manifest, tokenColors(data))
+}
+
+/** `validate --fix`: the same check, plus the fixes that have one answer. */
+export function runFixScreen(data: DesignSystemData, code: string) {
+  return fixScreen(code, data.manifest, tokenColors(data))
 }

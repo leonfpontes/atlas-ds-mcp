@@ -5,7 +5,7 @@ import type { CreateMessage, MessageParam, MessageRequest, Tool, ToolResultBlock
 import type { EvalCase, Variant } from './contracts.js'
 import { extractCode } from './extract.js'
 import { resultText, type McpSession } from './mcp-client.js'
-import { MODEL, promptTokens, requestCost, worstCaseCost } from './pricing.js'
+import { MODEL, promptTokens, requestCost, worstCaseCost, type Model } from './pricing.js'
 import type { Prompts } from './prompts.js'
 
 export const MAX_OUTPUT_TOKENS = 16_000
@@ -22,10 +22,13 @@ export class BudgetExceeded extends Error {
 /** Shared by every screen of a run. Checked before each request with its worst case. */
 export class Budget {
   spent = 0
-  constructor(readonly limitUsd: number) {}
+  constructor(
+    readonly limitUsd: number,
+    readonly model: Model = MODEL,
+  ) {}
 
   reserve(nextPromptTokens: number): void {
-    if (this.spent + worstCaseCost(nextPromptTokens, MAX_OUTPUT_TOKENS) > this.limitUsd)
+    if (this.spent + worstCaseCost(nextPromptTokens, MAX_OUTPUT_TOKENS, this.model) > this.limitUsd)
       throw new BudgetExceeded(this.spent, this.limitUsd)
   }
 }
@@ -96,7 +99,7 @@ export async function generateScreen(c: EvalCase, variant: Variant, deps: Genera
   while (result.requests < MAX_REQUESTS) {
     const last = result.requests === MAX_REQUESTS - 1
     const request: MessageRequest = {
-      model: MODEL,
+      model: budget.model,
       max_tokens: MAX_OUTPUT_TOKENS,
       system,
       messages,
@@ -106,7 +109,7 @@ export async function generateScreen(c: EvalCase, variant: Variant, deps: Genera
     }
     budget.reserve(lastPrompt)
     const response = await createMessage(request)
-    const cost = requestCost(response.usage)
+    const cost = requestCost(response.usage, budget.model)
     budget.spent += cost
     result.requests++
     result.costUsd += cost

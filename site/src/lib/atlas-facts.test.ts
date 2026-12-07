@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { loadData } from '../../../mcp/src/data'
 import { readyLine } from '../../../mcp/src/server'
 import { listComponents } from '../../../mcp/src/tools'
-import { COMPONENT_COUNT, COMPONENTS_SAMPLE, READY_LINE } from './atlas-facts'
+import { RULE_IDS } from '../../../mcp/src/validate'
+import { COMPONENT_COUNT, COMPONENTS_SAMPLE, READY_LINE, RULE_COUNT } from './atlas-facts'
 
 const data = loadData(new URL('../../../packages/ui/atlas.manifest.json', import.meta.url))
 
@@ -22,5 +23,9 @@ describe('Atlas facts on the site', () => {
         .map((c) => c.name)
         .join(', ')}…`,
     )
+  })
+
+  it('count the rules validate_screen checks', () => {
+    expect(RULE_COUNT).toBe(RULE_IDS.length)
   })
 })

@@ -41,6 +41,7 @@ const io = (stdin: string | null = null, cwd = dir): CliIo => ({
   },
   cwd,
   readFile: (file) => readFileSync(file, 'utf8'),
+  writeFile: (file, code) => writeFileSync(file, code),
 })
 const run = (args: string[], stdin: string | null = null, cwd?: string) =>
   runValidateCli(args, data, io(stdin, cwd))
@@ -159,9 +160,9 @@ describe('validate · usage', () => {
   })
 
   it('an unknown option exits 2', () => {
-    expect(run(['--fix', 'before.tsx'])).toMatchObject({
+    expect(run(['--fixx', 'before.tsx'])).toMatchObject({
       code: 2,
-      stderr: expect.stringContaining('Unknown option: --fix'),
+      stderr: expect.stringContaining('Unknown option: --fixx'),
     })
   })
 
@@ -257,5 +258,139 @@ describe('validate · as a Claude Code PostToolUse hook (JSON on stdin)', () => 
       stdout: '',
       stderr: expect.stringContaining('hook input'),
     })
+  })
+})
+
+describe('validate --fix', () => {
+  const SUCCESS = '#00745a' // the light value of one token only: success
+  const fixable = `import { Table } from "atlas/src/internal"
+export function Paid() {
+  return <Table><span style={{ color: "${SUCCESS}" }}>Paid</span><Badge variant="green">x</Badge></Table>
+}
+`
+  const write = (name: string, code: string) => {
+    writeFileSync(path.join(dir, name), code)
+    return name
+  }
+
+  it('fixes what has one answer in the file, lists it, and leaves the rest with its fix (exit 1)', () => {
+    const name = write('fix-me.tsx', fixable)
+    const result = run(['--fix', name])
+    expect(result.code).toBe(1)
+    const after = readFileSync(path.join(dir, name), 'utf8')
+    expect(after).toContain('import { Table } from "@/components/ui/table"')
+    expect(after).toContain('color: "var(--success)"')
+    expect(after).toContain('variant="green"')
+    expect(result.stdout).toContain('fix-me.tsx: fixed 2 issues (lines before the fix)')
+    expect(result.stdout).toMatch(/ {4}1:1 {2}internal-import/)
+    expect(result.stdout).toMatch(/fix-me\.tsx:3:\d+ {2}invalid-prop/)
+    expect(result.stdout).toContain(
+      'Fixed 2 issues in 1 file. 1 issue left in 1 file, each with its fix: apply them and run the check again.',
+    )
+  })
+
+  it('exits 0 when nothing is left, and a second run changes nothing', () => {
+    const name = write('fix-all.tsx', `export const A = () => <p style={{ color: "${SUCCESS}" }}>Paid</p>\n`)
+    expect(run(['--fix', name])).toMatchObject({
+      code: 0,
+      stdout: expect.stringContaining('No issues left in 1 file.'),
+    })
+    const once = readFileSync(path.join(dir, name), 'utf8')
+    expect(run(['--fix', name]).stdout).toContain('Nothing had a single fix. No issues left in 1 file.')
+    expect(readFileSync(path.join(dir, name), 'utf8')).toBe(once)
+  })
+
+  it('never writes a file that has nothing to fix', () => {
+    const name = write(
+      'fix-none.tsx',
+      CANONICAL_BEFORE.replace(/import \{ Table \} from "atlas\/src\/internal"\n/, ''),
+    )
+    const written = vi.fn()
+    const result = runValidateCli(['--fix', name], data, { ...io(), writeFile: written })
+    expect(result.code).toBe(1)
+    expect(written).not.toHaveBeenCalled()
+  })
+
+  it('a file it cannot write exits 2 and says so', () => {
+    const name = write('fix-locked.tsx', fixable)
+    const result = runValidateCli(['--fix', name], data, {
+      ...io(),
+      writeFile: () => {
+        throw Object.assign(new Error('EACCES'), { code: 'EACCES' })
+      },
+    })
+    expect(result).toMatchObject({
+      code: 2,
+      stderr: expect.stringContaining('fix-locked.tsx: not fixed: permission denied'),
+    })
+  })
+
+  it('--json adds fixedCount and each file its fixed issues', () => {
+    const name = write('fix-json.tsx', fixable)
+    const report = JSON.parse(run(['--fix', '--json', name]).stdout)
+    expect(report).toMatchObject({ issueCount: 1, fixedCount: 2 })
+    expect(report.files[0].fixed.map((i: { rule: string }) => i.rule)).toEqual([
+      'internal-import',
+      'hard-coded-color',
+    ])
+  })
+
+  it('needs file names: the hook never fixes (exit 2, stdin not read, nothing written)', () => {
+    const name = write('fix-hook.tsx', fixable)
+    stdinCalls.mockClear()
+    expect(run(['--fix'], hook(path.join(dir, name))).code).toBe(2)
+    expect(stdinCalls).not.toHaveBeenCalled()
+    expect(readFileSync(path.join(dir, name), 'utf8')).toBe(fixable)
+  })
+})
+
+describe('validate --format github', () => {
+  it('prints one ::error annotation per issue, with file, line, column and rule', () => {
+    const result = run(['--format', 'github', 'before.tsx'])
+    expect(result.code).toBe(1)
+    const lines = result.stdout.trim().split('\n')
+    expect(lines.filter((l) => l.startsWith('::error '))).toHaveLength(4)
+    expect(lines[0]).toMatch(
+      /^::error file=before\.tsx,line=3,col=1,title=internal-import::".+" is inside Atlas\. .+ Fix: import \{ Table \}/,
+    )
+    expect(lines.at(-1)).toBe('4 issues in 1 file. Fix them and run the check again.')
+  })
+
+  it('escapes what would break the command (%, newlines, : and , in properties)', () => {
+    writeFileSync(path.join(dir, 'a,b:c%.tsx'), CANONICAL_BEFORE)
+    const out = run(['--format=github', 'a,b:c%.tsx']).stdout
+    expect(out).toContain('::error file=a%2Cb%3Ac%25.tsx,line=3')
+    for (const line of out.trim().split('\n')) expect(line).not.toMatch(/\r/)
+  })
+
+  it('reports files it cannot check as errors, and a clean file prints only the summary', () => {
+    expect(run(['--format', 'github', 'missing.tsx']).stdout).toContain(
+      '::error file=missing.tsx::no such file',
+    )
+    expect(run(['--format', 'github', 'after.tsx'])).toEqual({
+      code: 0,
+      stdout: 'No issues in 1 file.\n',
+      stderr: '',
+    })
+  })
+
+  it('with --fix, a ::notice per fix', () => {
+    writeFileSync(
+      path.join(dir, 'gh-fix.tsx'),
+      `export const A = () => <p style={{ color: "#00745a" }}>Paid</p>\n`,
+    )
+    const out = run(['--fix', '--format', 'github', 'gh-fix.tsx']).stdout
+    expect(out).toMatch(/^::notice file=gh-fix\.tsx,line=1,col=\d+,title=fixed hard-coded-color::Fixed: /m)
+  })
+
+  it.each([['--format', 'xml'], ['--format'], ['--format=']])('refuses %s with exit 2', (...args) => {
+    expect(run([...args, 'before.tsx'])).toMatchObject({
+      code: 2,
+      stderr: expect.stringContaining('Unknown format'),
+    })
+  })
+
+  it('needs file names, like --json', () => {
+    expect(run(['--format', 'github'], hook(path.join(dir, 'before.tsx'))).code).toBe(2)
   })
 })

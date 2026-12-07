@@ -150,7 +150,7 @@ export function createServer(data: DesignSystemData = loadData()): McpServer {
       name: 'validate_screen',
       title: 'Validate a screen',
       description:
-        'Checks a JSX or TSX file for hard-coded colors, unknown components, invalid props and internal imports. Each issue has a line, a rule id and a fix.',
+        'Checks a JSX or TSX file for hard-coded colors, unknown components, invalid props and internal imports, and for the Atlas usage rules: one primary action, status in words, visible labels, confirm destructive actions, borders not shadows, no pills, amber for example data, labels that say what happens. Each issue has a line, a rule id and a fix.',
       schema: withShortErrors(ValidateScreenInput),
       outputSchema: ValidateScreenOutput,
       annotations: READ_ONLY,
