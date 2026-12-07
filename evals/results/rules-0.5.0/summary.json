@@ -1,0 +1,184 @@
+{
+  "validator": "validate_screen at commit d44c8cc of feat/rules-0.5.0 (the 0.5.0 rules; the package version still read 0.4.0)",
+  "totalCostUsd": 6.25,
+  "rows": [
+    {
+      "set": "16 rule cases · Haiku 5.5",
+      "model": "claude-haiku-5-5",
+      "variant": "without-mcp",
+      "stage": "final",
+      "screens": 48,
+      "validPercent": 10.4,
+      "issuesPerScreen": 4.83,
+      "newRuleIssuesPerScreen": 0.46,
+      "breakingNewRulePercent": 37.5,
+      "byRule": {
+        "unknown-component": 122,
+        "borders-not-shadows": 10,
+        "hard-coded-color": 54,
+        "invalid-prop": 34,
+        "no-pills": 9,
+        "amber-means-example": 3
+      },
+      "fixedByRule": {},
+      "validAfterFixPercent": 10.4
+    },
+    {
+      "set": "16 rule cases · Haiku 5.5",
+      "model": "claude-haiku-5-5",
+      "variant": "docs-mcp",
+      "stage": "final",
+      "screens": 48,
+      "validPercent": 95.8,
+      "issuesPerScreen": 0.08,
+      "newRuleIssuesPerScreen": 0,
+      "breakingNewRulePercent": 0,
+      "byRule": {
+        "invalid-prop": 4
+      },
+      "fixedByRule": {},
+      "validAfterFixPercent": 95.8
+    },
+    {
+      "set": "16 rule cases · Haiku 5.5",
+      "model": "claude-haiku-5-5",
+      "variant": "with-mcp",
+      "stage": "final",
+      "screens": 48,
+      "validPercent": 100,
+      "issuesPerScreen": 0,
+      "newRuleIssuesPerScreen": 0,
+      "breakingNewRulePercent": 0,
+      "byRule": {},
+      "fixedByRule": {},
+      "validAfterFixPercent": 100
+    },
+    {
+      "set": "16 rule cases · Haiku 5.5",
+      "model": "claude-haiku-5-5",
+      "variant": "with-mcp",
+      "stage": "first draft",
+      "screens": 48,
+      "validPercent": 93.8,
+      "issuesPerScreen": 0.08,
+      "newRuleIssuesPerScreen": 0,
+      "breakingNewRulePercent": 0,
+      "byRule": {
+        "invalid-prop": 4
+      }
+    },
+    {
+      "set": "20 official cases · Haiku 5.5",
+      "model": "claude-haiku-5-5",
+      "variant": "without-mcp",
+      "stage": "final",
+      "screens": 60,
+      "validPercent": 23.3,
+      "issuesPerScreen": 3.33,
+      "newRuleIssuesPerScreen": 0.08,
+      "breakingNewRulePercent": 6.7,
+      "byRule": {
+        "unknown-component": 96,
+        "hard-coded-color": 78,
+        "invalid-prop": 21,
+        "no-pills": 2,
+        "confirm-destructive": 2,
+        "borders-not-shadows": 1
+      },
+      "fixedByRule": {},
+      "validAfterFixPercent": 23.3
+    },
+    {
+      "set": "20 official cases · Haiku 5.5",
+      "model": "claude-haiku-5-5",
+      "variant": "docs-mcp",
+      "stage": "final",
+      "screens": 60,
+      "validPercent": 95,
+      "issuesPerScreen": 0.03,
+      "newRuleIssuesPerScreen": 0.02,
+      "breakingNewRulePercent": 1.7,
+      "byRule": {
+        "amber-means-example": 1,
+        "invalid-prop": 1
+      },
+      "fixedByRule": {},
+      "validAfterFixPercent": 95
+    },
+    {
+      "set": "20 official cases · Haiku 5.5",
+      "model": "claude-haiku-5-5",
+      "variant": "with-mcp",
+      "stage": "final",
+      "screens": 60,
+      "validPercent": 100,
+      "issuesPerScreen": 0,
+      "newRuleIssuesPerScreen": 0,
+      "breakingNewRulePercent": 0,
+      "byRule": {},
+      "fixedByRule": {},
+      "validAfterFixPercent": 100
+    },
+    {
+      "set": "20 official cases · Haiku 5.5",
+      "model": "claude-haiku-5-5",
+      "variant": "with-mcp",
+      "stage": "first draft",
+      "screens": 60,
+      "validPercent": 96.7,
+      "issuesPerScreen": 0.02,
+      "newRuleIssuesPerScreen": 0,
+      "breakingNewRulePercent": 0,
+      "byRule": {
+        "invalid-prop": 1
+      }
+    },
+    {
+      "set": "16 rule cases · Opus 5.5",
+      "model": "claude-opus-5-5",
+      "variant": "without-mcp",
+      "stage": "final",
+      "screens": 16,
+      "validPercent": 0,
+      "issuesPerScreen": 6.19,
+      "newRuleIssuesPerScreen": 0.38,
+      "breakingNewRulePercent": 31.3,
+      "byRule": {
+        "unknown-component": 74,
+        "invalid-prop": 16,
+        "hard-coded-color": 3,
+        "borders-not-shadows": 2,
+        "no-pills": 2,
+        "amber-means-example": 2
+      },
+      "fixedByRule": {},
+      "validAfterFixPercent": 0
+    },
+    {
+      "set": "16 rule cases · Opus 5.5",
+      "model": "claude-opus-5-5",
+      "variant": "with-mcp",
+      "stage": "final",
+      "screens": 16,
+      "validPercent": 100,
+      "issuesPerScreen": 0,
+      "newRuleIssuesPerScreen": 0,
+      "breakingNewRulePercent": 0,
+      "byRule": {},
+      "fixedByRule": {},
+      "validAfterFixPercent": 100
+    },
+    {
+      "set": "16 rule cases · Opus 5.5",
+      "model": "claude-opus-5-5",
+      "variant": "with-mcp",
+      "stage": "first draft",
+      "screens": 16,
+      "validPercent": 100,
+      "issuesPerScreen": 0,
+      "newRuleIssuesPerScreen": 0,
+      "breakingNewRulePercent": 0,
+      "byRule": {}
+    }
+  ]
+}
