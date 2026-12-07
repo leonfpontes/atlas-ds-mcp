@@ -23,7 +23,7 @@
     "storybook": "pnpm --filter @leonfpontes/atlas-ui storybook",
     "build-storybook": "pnpm --filter @leonfpontes/atlas-ui build-storybook",
     "readme": "UPDATE_README=1 vitest run site/src/lib/readme.test.ts",
-    "test:built": "vitest run evals/src/render.test.ts tests/mcp-built.test.ts tests/api-mcp.test.ts",
+    "test:built": "vitest run evals/src/render.test.ts tests/mcp-built.test.ts tests/api-mcp.test.ts tests/validate-hook-built.test.ts",
     "qa": "pnpm check && pnpm e2e"
   },
   "license": "MIT",

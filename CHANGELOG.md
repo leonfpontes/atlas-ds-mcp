@@ -4,6 +4,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [0.4.0] · 2026-12-07
+
+### Added
+
+- `@leonfpontes/design-system-mcp` 0.4.0: `npx -y @leonfpontes/design-system-mcp validate <file...>` runs the `validate_screen` check without MCP, with the same function, limits and messages. It prints `file:line:column  rule  message` and the fix for each issue, skips files that are not `.jsx` or `.tsx`, and exits 0 with no issues, 1 with issues and 2 when a file or folder can't be checked; `--json` prints the tool's result per file.
+- The same command is a Claude Code `PostToolUse` hook: it reads the edited file from the hook JSON on stdin and, when the screen has issues or doesn't parse, exits 2 with them on stderr, so the agent gets them after every edit even when it skips `validate_screen`. A clean screen or another file adds nothing. The README section "Run the check on every edit (Claude Code hook)" has the settings and the pre-commit and CI lines.
+- `tests/validate-hook-built.test.ts` runs the README commands against the build the way Claude Code and git run them; the unit tests compare the command with `validate_screen` field by field.
+- `@leonfpontes/atlas-ui` and `@leonfpontes/atlas-tokens` 0.4.0: no changes; the three packages keep one version.
+
+## [0.3.0] · 2026-11-27
+
 ### Added
 
 - `@leonfpontes/atlas-ui` 0.3.0: Checkbox, Toggle Group, Hover Card, Collapsible, Breadcrumb and Scroll Area from the shadcn/ui source with the Atlas theme (Checkbox keeps the 16 px box inside a 40 px target, 44 on touch; Toggle Group is the joined segmented control and `type="single"` never empties; Hover Card opens after 300 ms and on focus; Breadcrumb uses a slash and leaves the current page as plain text; Scroll Area shows its scrollbar whenever the content overflows and becomes a named region with `aria-label`), each with stories, a docs page, component and axe tests and a manifest entry.
