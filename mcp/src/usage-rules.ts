@@ -152,11 +152,45 @@ function keyOf(code: string, attr: Node | undefined): string | undefined {
   return undefined
 }
 
-const isSquare = (classes: string[]) => {
-  if (classes.some((c) => /^size-/.test(bare(c)))) return true
-  const h = classes.map((c) => /^h-(.+)$/.exec(bare(c))?.[1]).filter(Boolean)
-  const w = new Set(classes.map((c) => /^w-(.+)$/.exec(bare(c))?.[1]).filter(Boolean))
-  return h.some((x) => w.has(x))
+/** Fixed sizes only (size-2, h-10 w-10, size-[12px]); full, fit, auto and screen follow the content or the page. */
+const FIXED_SIZE = /^(?:px|\d+(?:\.\d+)?|\[\d+(?:\.\d+)?(?:px|rem)\])$/
+/** The side of a square box, in px, or undefined when the box is not a fixed square. */
+function squareSide(classes: string[]): number | undefined {
+  const px = (v: string) =>
+    v === 'px'
+      ? 1
+      : v.startsWith('[')
+        ? Number.parseFloat(v.slice(1)) * (v.endsWith('rem]') ? 16 : 1)
+        : Number(v) * 4
+  const sizes = (prefix: string) =>
+    classes
+      .map((c) => new RegExp(`^${prefix}-(.+)$`).exec(bare(c))?.[1])
+      .filter((v): v is string => v !== undefined && FIXED_SIZE.test(v))
+  const size = sizes('size')[0]
+  if (size) return px(size)
+  const w = new Set(sizes('w'))
+  const h = sizes('h').find((x) => w.has(x))
+  return h ? px(h) : undefined
+}
+const isSquare = (classes: string[]) => squareSide(classes) !== undefined
+/** The dot next to "Sample data": a fixed square up to 16px (size-4). */
+const isDot = (classes: string[]) => (squareSide(classes) ?? Infinity) <= 16
+/** A field wrapper of the file (FormField, Field, FormItem) that draws the label from its prop. */
+const FIELD_WRAPPER = /(?:Field|FormItem|FormGroup|FormControl)$/
+
+/** The attribute names something: a non-empty static value, or a dynamic one. */
+function names(opening: Node, name: string): boolean {
+  const attr = attribute(opening, name)
+  if (!attr?.value) return false
+  const literal = literalOf(attr.value as Node)
+  return literal === undefined || literal.trim() !== ''
+}
+
+/** Identifiers in an attribute's expression, to tie a Button's onClick to a Dialog's open state. */
+function identifiers(code: string, attr: Node | undefined): string[] {
+  const value = attr?.value as Node | null | undefined
+  if (!value || typeof value.start !== 'number' || typeof value.end !== 'number') return []
+  return code.slice(value.start, value.end).match(/[A-Za-z_$][\w$]*/g) ?? []
 }
 
 export function checkUsageRules(program: Node, ctx: UsageContext) {
@@ -245,11 +279,11 @@ export function checkUsageRules(program: Node, ctx: UsageContext) {
     if (!field || hasSpread(e.opening)) continue
     if (staticValue(e.opening, 'type', 'text') === 'hidden') continue
     // aria-label names a field in a table row or a filter bar, as the manifest's Select example does.
-    if (attribute(e.opening, 'aria-labelledby') || attribute(e.opening, 'aria-label')) continue
+    // An empty aria-label names nothing.
+    if (names(e.opening, 'aria-labelledby') || names(e.opening, 'aria-label')) continue
     if (inside(e, isLabel)) continue
     // A field wrapper of the file (<FormField label="Name">) draws the label itself.
-    if (inside(e, (a) => !a.atlas && /^[A-Z]/.test(a.name) && Boolean(attribute(a.opening, 'label'))))
-      continue
+    if (inside(e, (a) => !a.atlas && FIELD_WRAPPER.test(a.name) && names(a.opening, 'label'))) continue
     const id = keyOf(ctx.code, attribute(e.opening, 'id'))
     if (id && labelKeys.has(id)) continue
     const fieldName = e.atlas === 'SelectTrigger' ? 'This Select' : `This ${e.atlas}`
@@ -270,10 +304,19 @@ export function checkUsageRules(program: Node, ctx: UsageContext) {
   const destructive = elements.filter(
     (e) => e.atlas === 'Button' && staticValue(e.opening, 'variant', 'default') === 'destructive',
   )
-  const confirmInFile = destructive.some(inDialog)
+  // A Button may open a confirm Dialog the file controls: onClick={() => setPending(order)} with
+  // <Dialog open={pending !== null}>. Its onClick has to touch that Dialog's state.
+  const dialogState = new Set<string>()
+  if (destructive.some(inDialog))
+    for (const e of elements) {
+      if (e.atlas !== 'Dialog' && !/^AlertDialog$/.test(e.name)) continue
+      for (const prop of ['open', 'onOpenChange'])
+        for (const id of identifiers(ctx.code, attribute(e.opening, prop)))
+          dialogState.add(id).add(`set${id.charAt(0).toUpperCase()}${id.slice(1)}`)
+    }
   for (const e of destructive) {
     if (inDialog(e)) continue
-    if (confirmInFile && attribute(e.opening, 'onClick')) continue
+    if (identifiers(ctx.code, attribute(e.opening, 'onClick')).some((id) => dialogState.has(id))) continue
     ctx.report(
       e.opening,
       'confirm-destructive',
@@ -289,10 +332,11 @@ export function checkUsageRules(program: Node, ctx: UsageContext) {
     if (found) {
       const classes = found.classes.map(bare)
       const shadow = found.classes.find((c) => SHADOW.test(bare(c)))
-      // Controls carry Atlas' own shadow-xs (Input, Button, Select); the rule is about surfaces.
       const control =
         (e.atlas && CONTROLS.has(e.atlas)) || NATIVE_CONTROLS.has(e.name) || e.atlas === 'Checkbox'
-      if (shadow && !overlay && !control)
+      // Controls carry Atlas' own shadow-xs (Input, Button, Select); a Badge has none.
+      const ownShadow = control && e.atlas !== 'Badge' && shadow !== undefined && bare(shadow) === 'shadow-xs'
+      if (shadow && !overlay && !ownShadow)
         ctx.report(
           found.node,
           'borders-not-shadows',
@@ -314,7 +358,7 @@ export function checkUsageRules(program: Node, ctx: UsageContext) {
       const warning = found.classes.find((c) => WARNING_SURFACE.test(bare(c)))
       const statusOwner = (a: Element) => a.atlas === 'Badge' || a.atlas === 'Alert'
       // A small square dot next to "Sample data" is the example marker itself.
-      const marker = isSquare(found.classes)
+      const marker = isDot(found.classes)
       if (warning && !marker && !statusOwner(e) && !ctx.isIcon(e.opening) && !inside(e, statusOwner))
         ctx.report(
           found.node,

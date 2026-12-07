@@ -436,7 +436,9 @@ export function analyzeScreen(
       const groups = new Map<ComponentEntry, string[]>()
       for (const n of atlasNames) {
         const c = byExport.get(n.imported as string) as ComponentEntry
-        groups.set(c, [...(groups.get(c) ?? []), n.imported as string])
+        // Keep the local name: `Button as SaveButton` stays `Button as SaveButton`.
+        const name = n.local === n.imported ? n.local : `${n.imported as string} as ${n.local}`
+        groups.set(c, [...(groups.get(c) ?? []), name])
         atlasLocals.set(n.local, n.imported as string)
         declared.delete(n.local)
       }

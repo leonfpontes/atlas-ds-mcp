@@ -73,8 +73,24 @@ describe('fixScreen (validate --fix): only the fixes with one answer', () => {
     expect(result.after.issueCount).toBeGreaterThan(0)
   })
 
+  it('keeps the local name of an aliased import, so the screen still compiles', () => {
+    const code = `import { Button as SaveButton, Badge } from "@leonfpontes/atlas-ui/src/components/button"
+export function Screen() {
+  return <SaveButton>Save order</SaveButton>
+}
+`
+    const result = fix(code)
+    expect(result.fixed.map((i) => i.rule)).toEqual(['internal-import'])
+    expect(result.code.split('\n').slice(0, 2)).toEqual([
+      'import { Button as SaveButton } from "@/components/ui/button"',
+      'import { Badge } from "@/components/ui/badge"',
+    ])
+    expect(result.after.issueCount).toBe(0)
+  })
+
   it('leaves Radix imports and imports that mix in non-Atlas names', () => {
     for (const imports of [
+      'import { Dialog } from "@radix-ui/react-dialog"',
       'import * as Dialog from "@radix-ui/react-dialog"',
       'import { Table, helper } from "atlas/src/internal"',
       'import type { Table } from "atlas/src/internal"',

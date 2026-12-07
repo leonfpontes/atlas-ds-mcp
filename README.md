@@ -199,7 +199,9 @@ What a check can't see, written down so nobody trusts it for more than it does:
   guess. A screen can pass and still break a rule at runtime.
 - **The usage rules are narrow on purpose,** so a valid screen doesn't fail:
   - `one-primary-action` compares buttons under the same parent only, not across a whole page;
-  - `visible-labels` accepts `aria-label`, which screen readers read but people don't see;
+  - `visible-labels` accepts a non-empty `aria-label`, which screen readers read but people don't see;
+  - `confirm-destructive` ties a button to its Dialog through the state names in `onClick` and
+    `open` (`setOpen`/`open`); a confirm built another way is flagged;
   - `status-color-icon-text` asks a Badge for words, not for an icon;
   - `amber-means-example` catches example data not marked in amber, and amber backgrounds,
     borders and gradients outside a Badge, an Alert or an icon; a warning Badge used as

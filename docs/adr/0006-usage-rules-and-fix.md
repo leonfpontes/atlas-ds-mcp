@@ -23,12 +23,17 @@ or the agent and the person stop trusting the command.
 - Each rule reports only what the code shows for sure. A dynamic value (`variant={v}`, a spread,
   a branch of a condition, a `.map` callback) makes it stay silent.
 - Where the rule and real screens disagreed, the rule got narrower, not the screens:
-  - `visible-labels` accepts `aria-label`, because the manifest's own Select example uses it, and
-    a field wrapper of the file that takes a `label` prop.
+  - `visible-labels` accepts a non-empty `aria-label`, because the manifest's own Select example
+    uses it, and a field wrapper of the file (`FormField`, `Field`, `FormItem`) with a non-empty
+    `label` prop.
+  - `confirm-destructive` accepts a button outside the Dialog when its `onClick` sets the state
+    that opens the file's confirm Dialog (`setOpen(true)` with `<Dialog open={open}>`).
   - `status-color-icon-text` asks a Badge for words only; the Atlas examples are
     `<Badge variant="success">Paid</Badge>`. An Alert needs its icon and its words.
-  - `borders-not-shadows` skips controls (they carry Atlas' own `shadow-xs`), overlays and
-    `shadow-overlay`.
+  - `borders-not-shadows` skips `shadow-xs` on controls (Atlas puts it there; a Badge has none),
+    overlays and `shadow-overlay`.
+  - `no-pills` skips fixed squares (avatars, icon buttons), and `amber-means-example` skips the
+    example dot, a square up to 16 px. `size-full` or `size-fit` is not a square.
   - `amber-means-example` checks two things only: example data not marked in amber, and the
     warning color as a background, border or gradient outside a Badge, an Alert or an icon.
   - `labels-say-what-happens` uses a short fixed list (OK, Okay, Submit, Yes, No, Click here,

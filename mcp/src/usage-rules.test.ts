@@ -139,6 +139,10 @@ describe('visible-labels', () => {
     ['a Textarea with nothing', `<Textarea />`],
     ['a SelectTrigger with nothing', `<Select><SelectTrigger><SelectValue /></SelectTrigger></Select>`],
     ['an id no label points to', `<label htmlFor="name">Name</label><Input id="email" />`],
+    ['an empty aria-label', `<Input aria-label="" type="search" />`],
+    ['a blank aria-label', `<Input aria-label=" " />`],
+    ['a field wrapper with an empty label', `<Field label=""><Input id="q" /></Field>`],
+    ['a wrapper that is not a field', `<Section label="Filters"><Input id="q" /></Section>`],
   ])('flags %s', (_, body) => {
     expect(only('visible-labels', body)).toHaveLength(1)
   })
@@ -206,6 +210,15 @@ describe('confirm-destructive', () => {
     ).toHaveLength(1)
   })
 
+  it('flags a second destructive Button whose onClick does not open the confirm Dialog', () => {
+    expect(
+      only(
+        'confirm-destructive',
+        `<Button variant="destructive" onClick={() => setOpen(true)}>Delete order</Button><Dialog open={open}><DialogContent><Button variant="destructive">Delete order</Button></DialogContent></Dialog><Button variant="destructive" onClick={deleteAll}>Delete all customers</Button>`,
+      ),
+    ).toHaveLength(1)
+  })
+
   it.each([
     [
       'the Dialog trigger',
@@ -233,6 +246,8 @@ describe('borders-not-shadows', () => {
     ['drop-shadow', `<div className="drop-shadow-md">x</div>`],
     ['an arbitrary shadow', `<div className="shadow-[0_1px_2px_rgba(0,0,0,0.1)]">x</div>`],
     ['style.boxShadow', `<div style={{ boxShadow: '0 1px 2px black' }}>x</div>`],
+    ['a large shadow on a control', `<Button className="shadow-2xl">Save order</Button>`],
+    ['any shadow on a Badge (it has none)', `<Badge className="shadow-xs">Paid</Badge>`],
   ])('flags %s', (_, body) => {
     expect(only('borders-not-shadows', body)).toHaveLength(1)
   })
@@ -258,6 +273,7 @@ describe('no-pills', () => {
     ['a pill Badge in cn()', `<Badge className={cn('rounded-full', open && 'px-3')}>New</Badge>`],
     ['a pill Input', `<label htmlFor="q">Search</label><Input id="q" className="rounded-full" />`],
     ['a chip made of a span', `<span className="rounded-full bg-muted px-2.5 py-0.5 text-xs">Fresh</span>`],
+    ['a pill sized to its content', `<Badge className="size-fit rounded-full px-3">Paid</Badge>`],
   ])('flags %s', (_, body) => {
     expect(only('no-pills', body)).toHaveLength(1)
   })
@@ -285,6 +301,9 @@ describe('amber-means-example', () => {
     ['example data on a default Badge', `<Badge>Sample data</Badge>`],
     ['a warning background as decoration', `<div className="rounded-md bg-warning/20 p-4">Featured</div>`],
     ['a warning border on a Card', `<Card className="border-warning">New this week</Card>`],
+    ['a full-size amber section', `<section className="size-full bg-warning/20 p-8">Welcome back</section>`],
+    ['an amber box sized h-full w-full', `<div className="h-full w-full bg-warning">x</div>`],
+    ['a large amber square', `<div className="size-96 bg-warning">x</div>`],
   ])('flags %s', (_, body) => {
     expect(only('amber-means-example', body)).toHaveLength(1)
   })
@@ -298,6 +317,11 @@ describe('amber-means-example', () => {
     ['a warning icon', `<TriangleAlert className="text-warning" />`],
     ['warning text (a status in words)', `<span className="text-warning">Low stock</span>`],
     ['the example dot next to its words', `<span className="size-2 rounded-full bg-warning" /> Sample data`],
+    ['a dot sized h-2 w-2', `<span className="h-2 w-2 rounded-full bg-warning" /> Sample data`],
+    [
+      'a warning class on a warning Badge',
+      `<Badge variant="warning" className="bg-warning/20">Low stock</Badge>`,
+    ],
     [
       'inside a warning Alert',
       `<Alert variant="warning"><TriangleAlert /><AlertTitle className="border-b border-warning">Low</AlertTitle></Alert>`,
