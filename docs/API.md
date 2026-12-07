@@ -8,17 +8,18 @@ there changes this page in the same PR.
 
 ## Running it
 
-| Command                                           | Transport                                              |
-| ------------------------------------------------- | ------------------------------------------------------ |
-| `npx -y @leonfpontes/design-system-mcp`           | stdio (Claude Code, Claude Desktop, Cursor)            |
-| `npx -y @leonfpontes/design-system-mcp --http`    | HTTP on `http://127.0.0.1:8000/mcp` (`PORT` to change) |
-| `npx -y @leonfpontes/design-system-mcp --check`   | prints the ready line and exits 0                      |
-| `npx -y @leonfpontes/design-system-mcp --version` | prints the version                                     |
+| Command                                           | Transport                                                                                |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `npx -y @leonfpontes/design-system-mcp`           | stdio (Claude Code, Claude Desktop, Cursor)                                              |
+| `npx -y @leonfpontes/design-system-mcp --http`    | HTTP on `http://127.0.0.1:8000/mcp` (`PORT` to change)                                   |
+| `npx -y @leonfpontes/design-system-mcp --check`   | prints the ready line and exits 0                                                        |
+| `npx -y @leonfpontes/design-system-mcp --version` | prints the version                                                                       |
+| `npx -y @leonfpontes/design-system-mcp validate`  | no server: [the `validate_screen` check on files](#the-same-check-from-the-command-line) |
 
 On start the server prints one line (stderr on stdio, so the protocol on stdout stays clean):
 
 ```
-Atlas MCP ready · 0.3.0 · 5 tools · 22 components · 77 tokens · stdio
+Atlas MCP ready · 0.4.0 · 5 tools · 22 components · 77 tokens · stdio
 ```
 
 If it can't start, it prints `Atlas didn't start: <reason>` and what to check, and exits 1.
@@ -114,6 +115,20 @@ Input `{ code: string (1–100 000 characters), filename?: string }`: the whole 
 
 Lines and columns start at 1. A file that doesn't parse → `isError: true`,
 `validate_screen couldn't parse the file at line N: …`.
+
+### The same check from the command line
+
+`validate` runs the same function as the tool, without MCP ([`mcp/src/validate-cli.ts`](../mcp/src/validate-cli.ts)):
+
+| Call                               | Checks                                                      | Exit code                                                                                                         |
+| ---------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `validate <file...>`               | each `.jsx` / `.tsx` file (others skipped, noted on stderr) | 0 no issues · 1 issues · 2 a file couldn't be checked, bad usage                                                  |
+| `validate --json <file...>`        | the same, as `{ issueCount, files: [{ file, …result }] }`   | the same                                                                                                          |
+| `validate` with hook JSON on stdin | `tool_input.file_path` of a Claude Code `PostToolUse` hook  | 0 clean or not a screen · 2 issues or no parse, on stderr for the agent · 1 bad hook input or file over the limit |
+
+Output per issue: `file:line:column  rule  message`, then `fix: …`. The README section
+[Run the check on every edit](../README.md#run-the-check-on-every-edit-claude-code-hook) has the
+hook settings.
 
 ## Rules of `validate_screen`
 

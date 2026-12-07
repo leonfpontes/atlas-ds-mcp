@@ -12,5 +12,28 @@ Five read-only tools: `list_components`, `get_component`, `list_tokens`, `search
 `validate_screen` (hard-coded colors, unknown components, invalid props and internal imports, each
 with a line, a rule id and a fix). stdio by default; `--http` serves `http://127.0.0.1:8000/mcp`.
 
+The same check runs without MCP: `npx -y @leonfpontes/design-system-mcp validate page.tsx` prints
+each issue with the line, the rule and the fix, and exits 1 when it finds any. As a Claude Code
+hook it runs after every edit, so the agent can't skip it. Add this to `.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx -y @leonfpontes/design-system-mcp validate",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 Node 20.19 or newer. API: [docs/API.md](https://github.com/leonfpontes/atlas-ds-mcp/blob/main/docs/API.md).
 Project, evaluation and design: [github.com/leonfpontes/atlas-ds-mcp](https://github.com/leonfpontes/atlas-ds-mcp). MIT.

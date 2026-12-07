@@ -1,6 +1,6 @@
 {
   "$comment": "Provisional manifest written with story B2 so the MCP server can be built and tested. Story F1 takes it over: it must match the real components in src/components/ui. Format: docs/API.md#manifest.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "importBase": "@/components/ui",
   "components": [
     {

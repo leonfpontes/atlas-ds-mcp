@@ -11,11 +11,22 @@ export function ChangelogPage() {
       file="stories/welcome/ChangelogPage.tsx"
       {...nav('Changelog')}
       toc={[
+        { id: 'v0-4-0', label: '0.4.0' },
         { id: 'v0-3-0', label: '0.3.0' },
         { id: 'v0-2-0', label: '0.2.0' },
         { id: 'v0-1-0', label: '0.1.0' },
       ]}
     >
+      <Section id="v0-4-0" title="0.4.0">
+        <ul className="m-0 grid gap-1.5 pl-[18px] text-muted-foreground">
+          <li>
+            npx -y @leonfpontes/design-system-mcp validate checks JSX and TSX files with the validate_screen
+            rules, without MCP.
+          </li>
+          <li>As a Claude Code hook it runs after every edit and sends the issues to the agent.</li>
+          <li>No component or token changes.</li>
+        </ul>
+      </Section>
       <Section id="v0-3-0" title="0.3.0">
         <ul className="m-0 grid gap-1.5 pl-[18px] text-muted-foreground">
           <li>

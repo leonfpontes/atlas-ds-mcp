@@ -80,6 +80,42 @@ To use the theme in your app, add the shadcn/ui components and the Atlas tokens 
 @import '@leonfpontes/atlas-tokens/tokens.css';
 ```
 
+## Run the check on every edit (Claude Code hook)
+
+The agent can forget to call `validate_screen`. A hook runs the same check after every edit, so a
+screen with issues can't slip through. Add this to `.claude/settings.json` in your project:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx -y @leonfpontes/design-system-mcp validate",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+After Claude writes or edits a `.jsx` or `.tsx` file, the hook checks that file. If it finds
+issues, Claude gets each one with the line, the rule and the fix, fixes the file, and the check
+runs again on that edit. Other files are skipped, and a clean screen adds nothing to the chat.
+
+The same command checks files by name and exits 1 when it finds issues:
+
+```bash
+npx -y @leonfpontes/design-system-mcp validate app/orders/page.tsx    # one screen
+git diff --cached --name-only -z --diff-filter=ACM -- '*.tsx' '*.jsx' | xargs -0 npx -y @leonfpontes/design-system-mcp validate   # pre-commit
+git ls-files -z '*.tsx' '*.jsx' | xargs -0 npx -y @leonfpontes/design-system-mcp validate   # CI
+```
+
 ## Evaluation: the lookups do the work, validate_screen is the safety net
 
 The same model gets the same requests three ways: without Atlas, with the four lookup tools, and
