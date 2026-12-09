@@ -16,7 +16,7 @@
   "dependencies": {
     "@leonfpontes/atlas-tokens": "workspace:*",
     "@leonfpontes/atlas-ui": "workspace:*",
-    "lucide-react": "1.80.0",
+    "lucide-react": "1.84.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
