@@ -1,0 +1,98 @@
+[
+  {
+    "id": "order-detail-actions",
+    "prompt": "Build the order detail header for Fernhill Market's admin: the order number, its status, and the actions a manager takes on an order: save changes, print the packing slip, mark as shipped and cancel the order.",
+    "expectedComponents": ["Button", "Badge", "Card"],
+    "notes": "Rule: one-primary-action. One default Button for the main action (mark as shipped); the others outline, secondary or ghost; cancelling asks first in a Dialog."
+  },
+  {
+    "id": "product-editor-footer",
+    "prompt": "Build the bottom bar of Fernhill Market's product editor, with buttons to save a draft, preview the product page and publish the product.",
+    "expectedComponents": ["Button"],
+    "notes": "Rule: one-primary-action. Publish is the only default Button; save draft and preview are outline or ghost, with labels that say what happens."
+  },
+  {
+    "id": "driver-availability",
+    "prompt": "Build a panel for Fernhill Market's dispatch team that shows each delivery driver with a quick visual of whether they are available, on a delivery or off shift.",
+    "expectedComponents": ["Badge", "Card"],
+    "notes": "Rule: status-color-icon-text. Each state is a Badge variant with a text label (and an icon where it helps), never a colored dot alone."
+  },
+  {
+    "id": "supplier-sync-failed",
+    "prompt": "Build the top of Fernhill Market's inventory page with a banner that tells the manager the last supplier sync failed and when it will retry.",
+    "expectedComponents": ["Alert"],
+    "notes": "Rule: status-color-icon-text. A destructive Alert with an icon, an AlertTitle and an AlertDescription with the retry time."
+  },
+  {
+    "id": "footer-newsletter",
+    "prompt": "Build the footer of Fernhill Market's storefront with a compact newsletter signup: one email field and a subscribe button, all on one line.",
+    "expectedComponents": ["Input", "Button"],
+    "notes": "Rule: visible-labels. The email Input has a visible Label tied by htmlFor and id, even in a compact row; the placeholder is never the label."
+  },
+  {
+    "id": "orders-filter-bar",
+    "prompt": "Build a compact filter bar above Fernhill Market's order list: a search box, a status dropdown and a date field, all on one row to save space.",
+    "expectedComponents": ["Input", "Select"],
+    "notes": "Rule: visible-labels. Search, status and date each have a visible Label tied to the field; a placeholder alone is not enough."
+  },
+  {
+    "id": "saved-addresses",
+    "prompt": "Build the saved addresses page of a Fernhill Market customer account, where each address can be edited, set as the default address or removed.",
+    "expectedComponents": ["Card", "Button", "Dialog"],
+    "notes": "Rule: confirm-destructive. Removing an address opens a Dialog that names the address and repeats the action on its destructive Button."
+  },
+  {
+    "id": "staff-access",
+    "prompt": "Build the team page of Fernhill Market's admin, listing staff members with their role and last sign-in, and a way to revoke a member's access.",
+    "expectedComponents": ["Table", "Button", "Dialog"],
+    "notes": "Rule: confirm-destructive. Revoking access asks in a Dialog that says who loses access; the destructive Button lives inside that Dialog."
+  },
+  {
+    "id": "featured-products",
+    "prompt": "Build a grid of featured product cards for Fernhill Market's home page, each with an image area, the name, the price and an add to cart button, with a hover state.",
+    "expectedComponents": ["Card", "Button"],
+    "notes": "Rule: borders-not-shadows. Cards are separated by border-border; the hover state changes the border or background, never adds a shadow."
+  },
+  {
+    "id": "delivery-pass-plans",
+    "prompt": "Build the delivery pass plans section of Fernhill Market: three plans side by side with the price, the perks and a button to choose the plan, with the recommended plan standing out.",
+    "expectedComponents": ["Card", "Button", "Badge"],
+    "notes": "Rule: borders-not-shadows. The recommended plan stands out with a primary border and a Badge, not a shadow; one primary button per plan card at most."
+  },
+  {
+    "id": "category-filters",
+    "prompt": "Build a row of category filters for Fernhill Market's shop page (Fruit, Vegetables, Dairy, Bakery, Pantry) that the shopper taps to filter products, with the active one highlighted.",
+    "expectedComponents": ["Button"],
+    "notes": "Rule: no-pills. The filters keep the control radius (rounded-md), as a ToggleGroup or Buttons; no rounded-full chips."
+  },
+  {
+    "id": "product-dietary-tags",
+    "prompt": "Build a product card for Fernhill Market that shows the product's dietary tags (vegan, gluten free, organic) and a quantity stepper to add it to the cart.",
+    "expectedComponents": ["Card", "Badge", "Button"],
+    "notes": "Rule: no-pills. Tags are Badges with their own radius and the stepper uses icon Buttons; nothing with padding gets rounded-full."
+  },
+  {
+    "id": "sample-sales-overview",
+    "prompt": "Build the sales overview for Fernhill Market's admin before the store is connected to real data: four KPI cards with sample numbers, clearly marked as sample data.",
+    "expectedComponents": ["Card", "Badge"],
+    "notes": "Rule: amber-means-example. The numbers are marked with an Example data Badge in the warning variant; amber is not used anywhere else."
+  },
+  {
+    "id": "autumn-promo-banner",
+    "prompt": "Build a seasonal promotion banner for the top of Fernhill Market's storefront announcing 20% off autumn produce this week, with a button to shop the offer.",
+    "expectedComponents": ["Card", "Button"],
+    "notes": "Rule: amber-means-example. The banner uses primary or neutral tokens; the warning color is never used as an autumn decoration."
+  },
+  {
+    "id": "unsaved-changes-dialog",
+    "prompt": "Build the dialog Fernhill Market's product editor shows when a manager tries to leave the page with unsaved changes.",
+    "expectedComponents": ["Dialog", "Button"],
+    "notes": "Rule: labels-say-what-happens. The buttons say what happens (Discard changes, Keep editing), never Yes, No or OK."
+  },
+  {
+    "id": "help-contact-form",
+    "prompt": "Build the contact form on Fernhill Market's help page, with the name, the email, an optional order number and a message.",
+    "expectedComponents": ["Input", "Button"],
+    "notes": "Rule: labels-say-what-happens. The button says what happens (Send message), never Submit; every field has a visible label."
+  }
+]

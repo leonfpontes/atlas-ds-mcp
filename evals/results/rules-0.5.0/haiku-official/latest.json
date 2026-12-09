@@ -1,0 +1,4187 @@
+{
+  "model": "claude-haiku-5-5",
+  "runAt": "2026-12-07T19:43:10.596Z",
+  "atlasVersion": "0.4.0",
+  "promptVersion": "8a519b72",
+  "cases": 20,
+  "runsPerCase": 3,
+  "renderMode": "components",
+  "budgetUsd": 3,
+  "totalCostUsd": 0.8652,
+  "variants": {
+    "without-mcp": {
+      "screens": 60,
+      "failed": 0,
+      "runs": 3,
+      "validPercent": 23.3,
+      "renderedPercent": 40,
+      "issuesPerScreen": 3.33,
+      "tokensPerScreen": 5195,
+      "toolCallsPerScreen": 0,
+      "selfChecksPerScreen": 0,
+      "costUsd": 0.0497,
+      "totalCostUsd": 0.1491,
+      "stdDev": {
+        "validPercent": 2.9,
+        "renderedPercent": 5,
+        "issuesPerScreen": 0.76,
+        "tokensPerScreen": 75,
+        "costUsd": 0.0007
+      }
+    },
+    "docs-mcp": {
+      "screens": 60,
+      "failed": 0,
+      "runs": 3,
+      "validPercent": 95,
+      "renderedPercent": 98.3,
+      "issuesPerScreen": 0.03,
+      "tokensPerScreen": 35061,
+      "toolCallsPerScreen": 8.8,
+      "selfChecksPerScreen": 0,
+      "costUsd": 0.0988,
+      "totalCostUsd": 0.2964,
+      "stdDev": {
+        "validPercent": 0,
+        "renderedPercent": 2.9,
+        "issuesPerScreen": 0.03,
+        "tokensPerScreen": 1343,
+        "costUsd": 0.0032
+      }
+    },
+    "with-mcp": {
+      "screens": 60,
+      "failed": 0,
+      "runs": 3,
+      "validPercent": 100,
+      "renderedPercent": 100,
+      "issuesPerScreen": 0,
+      "tokensPerScreen": 63023,
+      "toolCallsPerScreen": 9.8,
+      "selfChecksPerScreen": 1.3,
+      "costUsd": 0.1399,
+      "totalCostUsd": 0.4197,
+      "stdDev": {
+        "validPercent": 0,
+        "renderedPercent": 0,
+        "issuesPerScreen": 0,
+        "tokensPerScreen": 4777,
+        "costUsd": 0.0061
+      },
+      "firstDraft": {
+        "validPercent": 96.7,
+        "renderedPercent": 98.3,
+        "issuesPerScreen": 0.02,
+        "stdDev": {
+          "validPercent": 2.9,
+          "renderedPercent": 2.9,
+          "issuesPerScreen": 0.03
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "caseId": "orders-table",
+      "variant": "without-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 299,
+      "outputTokens": 2666,
+      "costUsd": 0.0013629
+    },
+    {
+      "caseId": "orders-table",
+      "variant": "docs-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 7,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 22020,
+      "outputTokens": 3871,
+      "costUsd": 0.00387268
+    },
+    {
+      "caseId": "orders-table",
+      "variant": "with-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 8,
+      "selfChecks": 1,
+      "requests": 4,
+      "inputTokens": 41531,
+      "outputTokens": 6053,
+      "costUsd": 0.0055933250000000006
+    },
+    {
+      "caseId": "product-form",
+      "variant": "without-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 6,
+          "message": "Atlas has no \"label\" component."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/label\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 302,
+      "outputTokens": 4502,
+      "costUsd": 0.0022811999999999997
+    },
+    {
+      "caseId": "product-form",
+      "variant": "docs-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 8,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 31479,
+      "outputTokens": 4304,
+      "costUsd": 0.00430309
+    },
+    {
+      "caseId": "product-form",
+      "variant": "with-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 11,
+      "selfChecks": 2,
+      "requests": 6,
+      "inputTokens": 77299,
+      "outputTokens": 9534,
+      "costUsd": 0.008231100000000002
+    },
+    {
+      "caseId": "sales-dashboard",
+      "variant": "without-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "hard-coded-color",
+          "line": 145,
+          "message": "The class border-emerald-200 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 145,
+          "message": "The class bg-emerald-50 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 145,
+          "message": "The class text-emerald-700 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 146,
+          "message": "The class border-rose-200 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 146,
+          "message": "The class bg-rose-50 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 146,
+          "message": "The class text-rose-700 is a fixed palette color; it ignores the theme."
+        }
+      ],
+      "rendered": true,
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 299,
+      "outputTokens": 6702,
+      "costUsd": 0.0033809
+    },
+    {
+      "caseId": "sales-dashboard",
+      "variant": "docs-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 8,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 37868,
+      "outputTokens": 6413,
+      "costUsd": 0.005510950000000001
+    },
+    {
+      "caseId": "sales-dashboard",
+      "variant": "with-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 8,
+      "selfChecks": 1,
+      "requests": 4,
+      "inputTokens": 43930,
+      "outputTokens": 10326,
+      "costUsd": 0.008116755
+    },
+    {
+      "caseId": "empty-orders",
+      "variant": "without-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 277,
+      "outputTokens": 2318,
+      "costUsd": 0.0011867
+    },
+    {
+      "caseId": "empty-orders",
+      "variant": "docs-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 7,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 21570,
+      "outputTokens": 3023,
+      "costUsd": 0.00349432
+    },
+    {
+      "caseId": "empty-orders",
+      "variant": "with-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 10,
+      "selfChecks": 1,
+      "requests": 5,
+      "inputTokens": 57979,
+      "outputTokens": 3535,
+      "costUsd": 0.004556945
+    },
+    {
+      "caseId": "checkout-error",
+      "variant": "without-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 17,
+          "message": "Atlas has no \"label\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 18,
+          "message": "Atlas has no \"separator\" component."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/label\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 280,
+      "outputTokens": 4826,
+      "costUsd": 0.002441
+    },
+    {
+      "caseId": "checkout-error",
+      "variant": "docs-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 9,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 34262,
+      "outputTokens": 7085,
+      "costUsd": 0.005838375000000001
+    },
+    {
+      "caseId": "checkout-error",
+      "variant": "with-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 10,
+      "selfChecks": 2,
+      "requests": 5,
+      "inputTokens": 76974,
+      "outputTokens": 10809,
+      "costUsd": 0.009266864999999999
+    },
+    {
+      "caseId": "delete-product-dialog",
+      "variant": "without-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 6,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 7,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 8,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 9,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 10,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 11,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 12,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 13,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 15,
+          "message": "Atlas has no buttonVariants."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/alert-dialog\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 279,
+      "outputTokens": 2722,
+      "costUsd": 0.0013889
+    },
+    {
+      "caseId": "delete-product-dialog",
+      "variant": "docs-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 10,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 34075,
+      "outputTokens": 5221,
+      "costUsd": 0.00501479
+    },
+    {
+      "caseId": "delete-product-dialog",
+      "variant": "with-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 10,
+      "selfChecks": 2,
+      "requests": 7,
+      "inputTokens": 89840,
+      "outputTokens": 7249,
+      "costUsd": 0.006995
+    },
+    {
+      "caseId": "inventory-low-stock",
+      "variant": "without-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "invalid-prop",
+          "line": 177,
+          "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+        }
+      ],
+      "rendered": true,
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 279,
+      "outputTokens": 3166,
+      "costUsd": 0.0016109000000000002
+    },
+    {
+      "caseId": "inventory-low-stock",
+      "variant": "docs-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 12,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 42111,
+      "outputTokens": 5107,
+      "costUsd": 0.005183740000000001
+    },
+    {
+      "caseId": "inventory-low-stock",
+      "variant": "with-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 12,
+      "selfChecks": 2,
+      "requests": 6,
+      "inputTokens": 81277,
+      "outputTokens": 9336,
+      "costUsd": 0.008314135
+    },
+    {
+      "caseId": "customer-profile",
+      "variant": "without-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 5,
+          "message": "Atlas has no \"avatar\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 5,
+          "message": "Atlas has no \"avatar\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 15,
+          "message": "Atlas has no \"label\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 16,
+          "message": "Atlas has no \"separator\" component."
+        },
+        {
+          "kind": "invalid-prop",
+          "line": 264,
+          "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/avatar\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 280,
+      "outputTokens": 5809,
+      "costUsd": 0.0029325
+    },
+    {
+      "caseId": "customer-profile",
+      "variant": "docs-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 10,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 24274,
+      "outputTokens": 6563,
+      "costUsd": 0.005512965
+    },
+    {
+      "caseId": "customer-profile",
+      "variant": "with-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 14,
+      "selfChecks": 2,
+      "requests": 6,
+      "inputTokens": 90687,
+      "outputTokens": 13636,
+      "costUsd": 0.01099673
+    },
+    {
+      "caseId": "delivery-slot-picker",
+      "variant": "without-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 282,
+      "outputTokens": 4466,
+      "costUsd": 0.0022611999999999997
+    },
+    {
+      "caseId": "delivery-slot-picker",
+      "variant": "docs-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 9,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 23550,
+      "outputTokens": 5008,
+      "costUsd": 0.00468901
+    },
+    {
+      "caseId": "delivery-slot-picker",
+      "variant": "with-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 10,
+      "selfChecks": 1,
+      "requests": 5,
+      "inputTokens": 57461,
+      "outputTokens": 8125,
+      "costUsd": 0.007203379999999999
+    },
+    {
+      "caseId": "command-search",
+      "variant": "without-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 307,
+          "message": "Atlas has no CornerDownLeft, and this file doesn't define or import it."
+        }
+      ],
+      "rendered": false,
+      "renderError": "CornerDownLeft is not defined",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 276,
+      "outputTokens": 5624,
+      "costUsd": 0.0028396
+    },
+    {
+      "caseId": "command-search",
+      "variant": "docs-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 5,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 34422,
+      "outputTokens": 4470,
+      "costUsd": 0.004259235
+    },
+    {
+      "caseId": "command-search",
+      "variant": "with-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 6,
+      "selfChecks": 1,
+      "requests": 4,
+      "inputTokens": 28121,
+      "outputTokens": 7479,
+      "costUsd": 0.005524085
+    },
+    {
+      "caseId": "mobile-filters-sheet",
+      "variant": "without-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 7,
+          "message": "Atlas has no \"label\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 8,
+          "message": "Atlas has no \"separator\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 9,
+          "message": "Atlas has no \"slider\" component."
+        },
+        {
+          "kind": "invalid-prop",
+          "line": 246,
+          "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/label\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 276,
+      "outputTokens": 6697,
+      "costUsd": 0.0033761
+    },
+    {
+      "caseId": "mobile-filters-sheet",
+      "variant": "docs-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 10,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 35783,
+      "outputTokens": 10423,
+      "costUsd": 0.00765587
+    },
+    {
+      "caseId": "mobile-filters-sheet",
+      "variant": "with-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 11,
+      "selfChecks": 1,
+      "requests": 5,
+      "inputTokens": 61309,
+      "outputTokens": 9722,
+      "costUsd": 0.00825587
+    },
+    {
+      "caseId": "order-detail",
+      "variant": "without-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 15,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 16,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 17,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 18,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 19,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 20,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 21,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 22,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 23,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 25,
+          "message": "Atlas has no \"separator\" component."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 309,
+          "message": "The class text-rose-600 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 309,
+          "message": "The class dark:text-rose-400 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 312,
+          "message": "The class text-rose-600 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 312,
+          "message": "The class dark:text-rose-400 is a fixed palette color; it ignores the theme."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/alert-dialog\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 281,
+      "outputTokens": 5702,
+      "costUsd": 0.0028791
+    },
+    {
+      "caseId": "order-detail",
+      "variant": "docs-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 11,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 36169,
+      "outputTokens": 7395,
+      "costUsd": 0.0062191
+    },
+    {
+      "caseId": "order-detail",
+      "variant": "with-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 10,
+      "selfChecks": 1,
+      "requests": 4,
+      "inputTokens": 35630,
+      "outputTokens": 9892,
+      "costUsd": 0.007278555
+    },
+    {
+      "caseId": "settings-store",
+      "variant": "without-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 15,
+          "message": "Atlas has no \"label\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 23,
+          "message": "Atlas has no \"switch\" component."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/label\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 282,
+      "outputTokens": 5274,
+      "costUsd": 0.0026652
+    },
+    {
+      "caseId": "settings-store",
+      "variant": "docs-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 9,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 32991,
+      "outputTokens": 4613,
+      "costUsd": 0.00456701
+    },
+    {
+      "caseId": "settings-store",
+      "variant": "with-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 10,
+      "selfChecks": 1,
+      "requests": 5,
+      "inputTokens": 43274,
+      "outputTokens": 7071,
+      "costUsd": 0.005701105
+    },
+    {
+      "caseId": "loading-orders",
+      "variant": "without-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 262,
+      "outputTokens": 4521,
+      "costUsd": 0.0022867
+    },
+    {
+      "caseId": "loading-orders",
+      "variant": "docs-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 7,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 29115,
+      "outputTokens": 4424,
+      "costUsd": 0.004212489999999999
+    },
+    {
+      "caseId": "loading-orders",
+      "variant": "with-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 8,
+      "selfChecks": 1,
+      "requests": 4,
+      "inputTokens": 27862,
+      "outputTokens": 4855,
+      "costUsd": 0.0040792
+    },
+    {
+      "caseId": "supplier-invite",
+      "variant": "without-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 17,
+          "message": "Atlas has no \"label\" component."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/label\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 279,
+      "outputTokens": 5358,
+      "costUsd": 0.0027069
+    },
+    {
+      "caseId": "supplier-invite",
+      "variant": "docs-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 11,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 37548,
+      "outputTokens": 4964,
+      "costUsd": 0.00504706
+    },
+    {
+      "caseId": "supplier-invite",
+      "variant": "with-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 10,
+      "selfChecks": 1,
+      "requests": 4,
+      "inputTokens": 34625,
+      "outputTokens": 7694,
+      "costUsd": 0.006061060000000001
+    },
+    {
+      "caseId": "promotions-list",
+      "variant": "without-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 23,
+          "message": "Atlas has no \"label\" component."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/label\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 284,
+      "outputTokens": 7059,
+      "costUsd": 0.0035579
+    },
+    {
+      "caseId": "promotions-list",
+      "variant": "docs-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 8,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 22528,
+      "outputTokens": 4901,
+      "costUsd": 0.00455767
+    },
+    {
+      "caseId": "promotions-list",
+      "variant": "with-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 10,
+      "selfChecks": 2,
+      "requests": 5,
+      "inputTokens": 48961,
+      "outputTokens": 9802,
+      "costUsd": 0.007385215
+    },
+    {
+      "caseId": "refund-success",
+      "variant": "without-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 6,
+          "message": "Atlas has no \"separator\" component."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 79,
+          "message": "The class bg-emerald-100 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 79,
+          "message": "The class text-emerald-600 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 79,
+          "message": "The class dark:bg-emerald-950 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 79,
+          "message": "The class dark:text-emerald-400 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "invalid-prop",
+          "line": 150,
+          "message": "Button has no size \"icon-sm\". It accepts: default, lg, icon."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/separator\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 279,
+      "outputTokens": 2883,
+      "costUsd": 0.0014694
+    },
+    {
+      "caseId": "refund-success",
+      "variant": "docs-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": false,
+      "renderError": "Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.",
+      "valid": false,
+      "toolCalls": 8,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 23816,
+      "outputTokens": 4845,
+      "costUsd": 0.004583605
+    },
+    {
+      "caseId": "refund-success",
+      "variant": "with-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 8,
+      "selfChecks": 2,
+      "requests": 5,
+      "inputTokens": 43152,
+      "outputTokens": 6525,
+      "costUsd": 0.0053021100000000005
+    },
+    {
+      "caseId": "staff-permissions",
+      "variant": "without-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "invalid-prop",
+          "line": 145,
+          "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+        }
+      ],
+      "rendered": true,
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 292,
+      "outputTokens": 3345,
+      "costUsd": 0.0017017
+    },
+    {
+      "caseId": "staff-permissions",
+      "variant": "docs-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 8,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 25294,
+      "outputTokens": 4173,
+      "costUsd": 0.003492525
+    },
+    {
+      "caseId": "staff-permissions",
+      "variant": "with-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 12,
+      "selfChecks": 1,
+      "requests": 5,
+      "inputTokens": 58717,
+      "outputTokens": 6281,
+      "costUsd": 0.006311074999999999
+    },
+    {
+      "caseId": "offline-banner",
+      "variant": "without-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 25,
+          "message": "Atlas has no \"separator\" component."
+        },
+        {
+          "kind": "invalid-prop",
+          "line": 209,
+          "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/separator\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 274,
+      "outputTokens": 8768,
+      "costUsd": 0.004411399999999999
+    },
+    {
+      "caseId": "offline-banner",
+      "variant": "docs-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 10,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 24665,
+      "outputTokens": 13541,
+      "costUsd": 0.009040375
+    },
+    {
+      "caseId": "offline-banner",
+      "variant": "with-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 10,
+      "selfChecks": 1,
+      "requests": 4,
+      "inputTokens": 53366,
+      "outputTokens": 15982,
+      "costUsd": 0.011804209999999999
+    },
+    {
+      "caseId": "weekly-report-card",
+      "variant": "without-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 280,
+      "outputTokens": 4341,
+      "costUsd": 0.0021985
+    },
+    {
+      "caseId": "weekly-report-card",
+      "variant": "docs-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 8,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 22248,
+      "outputTokens": 5967,
+      "costUsd": 0.005053600000000001
+    },
+    {
+      "caseId": "weekly-report-card",
+      "variant": "with-mcp",
+      "run": 1,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 9,
+      "selfChecks": 1,
+      "requests": 4,
+      "inputTokens": 43737,
+      "outputTokens": 7721,
+      "costUsd": 0.0066843300000000005
+    },
+    {
+      "caseId": "orders-table",
+      "variant": "without-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 299,
+      "outputTokens": 3358,
+      "costUsd": 0.0017089000000000002
+    },
+    {
+      "caseId": "orders-table",
+      "variant": "docs-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 7,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 23936,
+      "outputTokens": 3659,
+      "costUsd": 0.002966415
+    },
+    {
+      "caseId": "orders-table",
+      "variant": "with-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 8,
+      "selfChecks": 2,
+      "requests": 6,
+      "inputTokens": 48189,
+      "outputTokens": 7227,
+      "costUsd": 0.00544882
+    },
+    {
+      "caseId": "product-form",
+      "variant": "without-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 6,
+          "message": "Atlas has no \"label\" component."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/label\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 302,
+      "outputTokens": 4428,
+      "costUsd": 0.0022442
+    },
+    {
+      "caseId": "product-form",
+      "variant": "docs-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 9,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 26295,
+      "outputTokens": 4731,
+      "costUsd": 0.0046741000000000005
+    },
+    {
+      "caseId": "product-form",
+      "variant": "with-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 8,
+      "selfChecks": 1,
+      "requests": 4,
+      "inputTokens": 29291,
+      "outputTokens": 6622,
+      "costUsd": 0.0049016649999999995
+    },
+    {
+      "caseId": "sales-dashboard",
+      "variant": "without-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "hard-coded-color",
+          "line": 146,
+          "message": "The class border-emerald-600/30 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 146,
+          "message": "The class text-emerald-700 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 146,
+          "message": "The class dark:text-emerald-400 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 147,
+          "message": "The class border-red-600/30 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 147,
+          "message": "The class text-red-700 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 147,
+          "message": "The class dark:text-red-400 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "invalid-prop",
+          "line": 224,
+          "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+        }
+      ],
+      "rendered": true,
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 299,
+      "outputTokens": 7030,
+      "costUsd": 0.0035449
+    },
+    {
+      "caseId": "sales-dashboard",
+      "variant": "docs-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 7,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 21793,
+      "outputTokens": 6806,
+      "costUsd": 0.00516265
+    },
+    {
+      "caseId": "sales-dashboard",
+      "variant": "with-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 8,
+      "selfChecks": 1,
+      "requests": 4,
+      "inputTokens": 45663,
+      "outputTokens": 11543,
+      "costUsd": 0.00874109
+    },
+    {
+      "caseId": "empty-orders",
+      "variant": "without-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 277,
+      "outputTokens": 2582,
+      "costUsd": 0.0013187000000000001
+    },
+    {
+      "caseId": "empty-orders",
+      "variant": "docs-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 9,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 39661,
+      "outputTokens": 3097,
+      "costUsd": 0.00376623
+    },
+    {
+      "caseId": "empty-orders",
+      "variant": "with-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 8,
+      "selfChecks": 1,
+      "requests": 4,
+      "inputTokens": 41466,
+      "outputTokens": 4061,
+      "costUsd": 0.00436725
+    },
+    {
+      "caseId": "checkout-error",
+      "variant": "without-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 10,
+          "message": "Atlas has no \"label\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 11,
+          "message": "Atlas has no \"separator\" component."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/label\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 280,
+      "outputTokens": 5430,
+      "costUsd": 0.002743
+    },
+    {
+      "caseId": "checkout-error",
+      "variant": "docs-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 8,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 31937,
+      "outputTokens": 8953,
+      "costUsd": 0.006496585
+    },
+    {
+      "caseId": "checkout-error",
+      "variant": "with-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 9,
+      "selfChecks": 1,
+      "requests": 5,
+      "inputTokens": 55521,
+      "outputTokens": 10789,
+      "costUsd": 0.008346010000000001
+    },
+    {
+      "caseId": "delete-product-dialog",
+      "variant": "without-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 16,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 17,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 18,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 19,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 20,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 21,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 22,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 23,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 151,
+          "message": "The class text-white is a fixed palette color; it ignores the theme."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/alert-dialog\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 279,
+      "outputTokens": 2870,
+      "costUsd": 0.0014629
+    },
+    {
+      "caseId": "delete-product-dialog",
+      "variant": "docs-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "amber-means-example",
+          "line": 214,
+          "message": "The class border-warning paints a <div> with the warning color. In Atlas amber means a warning or example data, never decoration."
+        }
+      ],
+      "rendered": true,
+      "valid": false,
+      "toolCalls": 7,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 22672,
+      "outputTokens": 4048,
+      "costUsd": 0.003882715
+    },
+    {
+      "caseId": "delete-product-dialog",
+      "variant": "with-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 8,
+      "selfChecks": 1,
+      "requests": 4,
+      "inputTokens": 29733,
+      "outputTokens": 5134,
+      "costUsd": 0.004157485
+    },
+    {
+      "caseId": "inventory-low-stock",
+      "variant": "without-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "invalid-prop",
+          "line": 308,
+          "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+        }
+      ],
+      "rendered": true,
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 279,
+      "outputTokens": 4392,
+      "costUsd": 0.0022239
+    },
+    {
+      "caseId": "inventory-low-stock",
+      "variant": "docs-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 9,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 23222,
+      "outputTokens": 4183,
+      "costUsd": 0.0037484849999999998
+    },
+    {
+      "caseId": "inventory-low-stock",
+      "variant": "with-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 11,
+      "selfChecks": 1,
+      "requests": 5,
+      "inputTokens": 55626,
+      "outputTokens": 5813,
+      "costUsd": 0.005282335000000001
+    },
+    {
+      "caseId": "customer-profile",
+      "variant": "without-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 13,
+          "message": "Atlas has no \"avatar\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 13,
+          "message": "Atlas has no \"avatar\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 23,
+          "message": "Atlas has no \"separator\" component."
+        },
+        {
+          "kind": "invalid-prop",
+          "line": 195,
+          "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+        },
+        {
+          "kind": "invalid-prop",
+          "line": 199,
+          "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+        },
+        {
+          "kind": "invalid-prop",
+          "line": 299,
+          "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/avatar\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 280,
+      "outputTokens": 7084,
+      "costUsd": 0.00357
+    },
+    {
+      "caseId": "customer-profile",
+      "variant": "docs-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 11,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 35935,
+      "outputTokens": 8166,
+      "costUsd": 0.006418835
+    },
+    {
+      "caseId": "customer-profile",
+      "variant": "with-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": false,
+        "renderError": "CardFooter is not defined",
+        "valid": false
+      },
+      "toolCalls": 14,
+      "selfChecks": 2,
+      "requests": 6,
+      "inputTokens": 94517,
+      "outputTokens": 15317,
+      "costUsd": 0.010725299999999998
+    },
+    {
+      "caseId": "delivery-slot-picker",
+      "variant": "without-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 14,
+          "message": "Atlas has no \"separator\" component."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/separator\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 282,
+      "outputTokens": 5092,
+      "costUsd": 0.0025742
+    },
+    {
+      "caseId": "delivery-slot-picker",
+      "variant": "docs-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 11,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 41160,
+      "outputTokens": 5852,
+      "costUsd": 0.005367215
+    },
+    {
+      "caseId": "delivery-slot-picker",
+      "variant": "with-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 10,
+      "selfChecks": 1,
+      "requests": 5,
+      "inputTokens": 72755,
+      "outputTokens": 7950,
+      "costUsd": 0.00734012
+    },
+    {
+      "caseId": "command-search",
+      "variant": "without-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "hard-coded-color",
+          "line": 125,
+          "message": "The class bg-stone-50 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 125,
+          "message": "The class text-stone-900 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 128,
+          "message": "The class text-stone-500 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 135,
+          "message": "The class text-stone-500 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 141,
+          "message": "The class border-stone-200 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 141,
+          "message": "The class bg-white is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 141,
+          "message": "The class text-stone-500 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 148,
+          "message": "The class border-stone-300 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 148,
+          "message": "The class bg-white is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 149,
+          "message": "The class text-stone-500 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 151,
+          "message": "The class border-stone-200 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 151,
+          "message": "The class bg-stone-50 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 157,
+          "message": "The class text-stone-400 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 181,
+          "message": "The class text-stone-500 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "no-pills",
+          "line": 186,
+          "message": "rounded-full turns this <span> into a pill."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 204,
+          "message": "The class text-stone-500 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 208,
+          "message": "The class text-rose-600 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 208,
+          "message": "The class text-stone-500 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 225,
+          "message": "The class text-stone-500 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 227,
+          "message": "The class text-stone-500 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 244,
+          "message": "The class text-stone-500 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 246,
+          "message": "The class text-stone-500 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 254,
+          "message": "The class text-stone-500 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 256,
+          "message": "The class text-stone-400 is a fixed palette color; it ignores the theme."
+        }
+      ],
+      "rendered": true,
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 276,
+      "outputTokens": 5846,
+      "costUsd": 0.0029506
+    },
+    {
+      "caseId": "command-search",
+      "variant": "docs-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 4,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 19450,
+      "outputTokens": 4563,
+      "costUsd": 0.00317104
+    },
+    {
+      "caseId": "command-search",
+      "variant": "with-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 7,
+      "selfChecks": 2,
+      "requests": 5,
+      "inputTokens": 42809,
+      "outputTokens": 9431,
+      "costUsd": 0.006699124999999999
+    },
+    {
+      "caseId": "mobile-filters-sheet",
+      "variant": "without-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 9,
+          "message": "Atlas has no \"label\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 10,
+          "message": "Atlas has no \"separator\" component."
+        },
+        {
+          "kind": "invalid-prop",
+          "line": 282,
+          "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+        },
+        {
+          "kind": "invalid-prop",
+          "line": 293,
+          "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/label\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 276,
+      "outputTokens": 6643,
+      "costUsd": 0.0033491
+    },
+    {
+      "caseId": "mobile-filters-sheet",
+      "variant": "docs-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 10,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 35939,
+      "outputTokens": 10419,
+      "costUsd": 0.007499605
+    },
+    {
+      "caseId": "mobile-filters-sheet",
+      "variant": "with-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 12,
+      "selfChecks": 1,
+      "requests": 5,
+      "inputTokens": 65000,
+      "outputTokens": 12301,
+      "costUsd": 0.009690725
+    },
+    {
+      "caseId": "order-detail",
+      "variant": "without-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 8,
+          "message": "Atlas has no \"separator\" component."
+        },
+        {
+          "kind": "confirm-destructive",
+          "line": 127,
+          "message": "A destructive Button outside a Dialog acts on one click."
+        },
+        {
+          "kind": "confirm-destructive",
+          "line": 242,
+          "message": "A destructive Button outside a Dialog acts on one click."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/separator\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 281,
+      "outputTokens": 4299,
+      "costUsd": 0.0021776
+    },
+    {
+      "caseId": "order-detail",
+      "variant": "docs-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 11,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 35255,
+      "outputTokens": 5592,
+      "costUsd": 0.005142285
+    },
+    {
+      "caseId": "order-detail",
+      "variant": "with-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 8,
+      "selfChecks": 1,
+      "requests": 4,
+      "inputTokens": 32026,
+      "outputTokens": 9262,
+      "costUsd": 0.006157475
+    },
+    {
+      "caseId": "settings-store",
+      "variant": "without-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 14,
+          "message": "Atlas has no \"label\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 22,
+          "message": "Atlas has no \"switch\" component."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/label\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 282,
+      "outputTokens": 4798,
+      "costUsd": 0.0024272
+    },
+    {
+      "caseId": "settings-store",
+      "variant": "docs-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 9,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 32997,
+      "outputTokens": 6429,
+      "costUsd": 0.00530855
+    },
+    {
+      "caseId": "settings-store",
+      "variant": "with-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 10,
+      "selfChecks": 1,
+      "requests": 5,
+      "inputTokens": 45246,
+      "outputTokens": 7942,
+      "costUsd": 0.00566539
+    },
+    {
+      "caseId": "loading-orders",
+      "variant": "without-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "hard-coded-color",
+          "line": 159,
+          "message": "The class bg-stone-50 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 159,
+          "message": "The class text-stone-900 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 165,
+          "message": "The class bg-emerald-700 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 165,
+          "message": "The class text-white is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 170,
+          "message": "The class text-stone-500 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "borders-not-shadows",
+          "line": 193,
+          "message": "The class shadow-sm adds a shadow to a <section>. Atlas separates surfaces with borders."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 193,
+          "message": "The class border-stone-200 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 193,
+          "message": "The class bg-white is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 194,
+          "message": "The class border-stone-200 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 197,
+          "message": "The class text-stone-400 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 209,
+          "message": "The class text-stone-500 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 218,
+          "message": "The class bg-stone-50 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 218,
+          "message": "The class hover:bg-stone-50 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 261,
+          "message": "The class text-stone-500 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 274,
+          "message": "The class text-stone-600 is a fixed palette color; it ignores the theme."
+        }
+      ],
+      "rendered": true,
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 262,
+      "outputTokens": 5068,
+      "costUsd": 0.0025602
+    },
+    {
+      "caseId": "loading-orders",
+      "variant": "docs-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 7,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 20879,
+      "outputTokens": 3607,
+      "costUsd": 0.0035409
+    },
+    {
+      "caseId": "loading-orders",
+      "variant": "with-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 8,
+      "selfChecks": 1,
+      "requests": 5,
+      "inputTokens": 49223,
+      "outputTokens": 5179,
+      "costUsd": 0.00496375
+    },
+    {
+      "caseId": "supplier-invite",
+      "variant": "without-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 7,
+          "message": "Atlas has no \"label\" component."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/label\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 279,
+      "outputTokens": 5077,
+      "costUsd": 0.0025664
+    },
+    {
+      "caseId": "supplier-invite",
+      "variant": "docs-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 10,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 25116,
+      "outputTokens": 6853,
+      "costUsd": 0.005587955
+    },
+    {
+      "caseId": "supplier-invite",
+      "variant": "with-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 11,
+      "selfChecks": 1,
+      "requests": 5,
+      "inputTokens": 59487,
+      "outputTokens": 7620,
+      "costUsd": 0.006402695
+    },
+    {
+      "caseId": "promotions-list",
+      "variant": "without-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 284,
+      "outputTokens": 3594,
+      "costUsd": 0.0018254
+    },
+    {
+      "caseId": "promotions-list",
+      "variant": "docs-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 8,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 22542,
+      "outputTokens": 6799,
+      "costUsd": 0.00533569
+    },
+    {
+      "caseId": "promotions-list",
+      "variant": "with-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 9,
+      "selfChecks": 2,
+      "requests": 5,
+      "inputTokens": 50058,
+      "outputTokens": 12511,
+      "costUsd": 0.008329785
+    },
+    {
+      "caseId": "refund-success",
+      "variant": "without-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 15,
+          "message": "Atlas has no \"separator\" component."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 81,
+          "message": "The class bg-emerald-100 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 81,
+          "message": "The class text-emerald-700 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 81,
+          "message": "The class dark:bg-emerald-950 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 81,
+          "message": "The class dark:text-emerald-300 is a fixed palette color; it ignores the theme."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/separator\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 279,
+      "outputTokens": 2915,
+      "costUsd": 0.0014854
+    },
+    {
+      "caseId": "refund-success",
+      "variant": "docs-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 6,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 15069,
+      "outputTokens": 3285,
+      "costUsd": 0.00265112
+    },
+    {
+      "caseId": "refund-success",
+      "variant": "with-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 8,
+      "selfChecks": 1,
+      "requests": 4,
+      "inputTokens": 27919,
+      "outputTokens": 3855,
+      "costUsd": 0.003366675
+    },
+    {
+      "caseId": "staff-permissions",
+      "variant": "without-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 292,
+      "outputTokens": 3694,
+      "costUsd": 0.0018762
+    },
+    {
+      "caseId": "staff-permissions",
+      "variant": "docs-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 10,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 27132,
+      "outputTokens": 3923,
+      "costUsd": 0.0034251200000000002
+    },
+    {
+      "caseId": "staff-permissions",
+      "variant": "with-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 10,
+      "selfChecks": 1,
+      "requests": 5,
+      "inputTokens": 42289,
+      "outputTokens": 6033,
+      "costUsd": 0.0048956799999999995
+    },
+    {
+      "caseId": "offline-banner",
+      "variant": "without-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 27,
+          "message": "Atlas has no \"separator\" component."
+        },
+        {
+          "kind": "invalid-prop",
+          "line": 212,
+          "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/separator\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 274,
+      "outputTokens": 9348,
+      "costUsd": 0.0047014
+    },
+    {
+      "caseId": "offline-banner",
+      "variant": "docs-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 11,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 25376,
+      "outputTokens": 13524,
+      "costUsd": 0.008953655000000001
+    },
+    {
+      "caseId": "offline-banner",
+      "variant": "with-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 11,
+      "selfChecks": 1,
+      "requests": 4,
+      "inputTokens": 55025,
+      "outputTokens": 16358,
+      "costUsd": 0.011448175
+    },
+    {
+      "caseId": "weekly-report-card",
+      "variant": "without-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "hard-coded-color",
+          "line": 223,
+          "message": "The class text-amber-500 is a fixed palette color; it ignores the theme."
+        }
+      ],
+      "rendered": true,
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 280,
+      "outputTokens": 4758,
+      "costUsd": 0.002407
+    },
+    {
+      "caseId": "weekly-report-card",
+      "variant": "docs-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 9,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 23025,
+      "outputTokens": 6747,
+      "costUsd": 0.0053734
+    },
+    {
+      "caseId": "weekly-report-card",
+      "variant": "with-mcp",
+      "run": 2,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 9,
+      "selfChecks": 1,
+      "requests": 4,
+      "inputTokens": 45337,
+      "outputTokens": 9537,
+      "costUsd": 0.00591852
+    },
+    {
+      "caseId": "orders-table",
+      "variant": "without-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 299,
+      "outputTokens": 3198,
+      "costUsd": 0.0016289000000000002
+    },
+    {
+      "caseId": "orders-table",
+      "variant": "docs-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 7,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 23896,
+      "outputTokens": 3358,
+      "costUsd": 0.002439925
+    },
+    {
+      "caseId": "orders-table",
+      "variant": "with-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 9,
+      "selfChecks": 2,
+      "requests": 5,
+      "inputTokens": 60457,
+      "outputTokens": 7026,
+      "costUsd": 0.006214984999999999
+    },
+    {
+      "caseId": "product-form",
+      "variant": "without-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 6,
+          "message": "Atlas has no \"label\" component."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/label\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 302,
+      "outputTokens": 4436,
+      "costUsd": 0.0022481999999999997
+    },
+    {
+      "caseId": "product-form",
+      "variant": "docs-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 8,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 31652,
+      "outputTokens": 5184,
+      "costUsd": 0.004587270000000001
+    },
+    {
+      "caseId": "product-form",
+      "variant": "with-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 11,
+      "selfChecks": 2,
+      "requests": 6,
+      "inputTokens": 61644,
+      "outputTokens": 9957,
+      "costUsd": 0.00742585
+    },
+    {
+      "caseId": "sales-dashboard",
+      "variant": "without-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "hard-coded-color",
+          "line": 129,
+          "message": "The class border-emerald-600/30 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 129,
+          "message": "The class text-emerald-700 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 129,
+          "message": "The class dark:text-emerald-400 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 130,
+          "message": "The class border-red-600/30 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 130,
+          "message": "The class text-red-700 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 130,
+          "message": "The class dark:text-red-400 is a fixed palette color; it ignores the theme."
+        }
+      ],
+      "rendered": true,
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 299,
+      "outputTokens": 5548,
+      "costUsd": 0.0028039000000000002
+    },
+    {
+      "caseId": "sales-dashboard",
+      "variant": "docs-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 7,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 21255,
+      "outputTokens": 4795,
+      "costUsd": 0.004169365
+    },
+    {
+      "caseId": "sales-dashboard",
+      "variant": "with-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 8,
+      "selfChecks": 1,
+      "requests": 4,
+      "inputTokens": 45067,
+      "outputTokens": 11421,
+      "costUsd": 0.008600644999999999
+    },
+    {
+      "caseId": "empty-orders",
+      "variant": "without-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 277,
+      "outputTokens": 2148,
+      "costUsd": 0.0011017
+    },
+    {
+      "caseId": "empty-orders",
+      "variant": "docs-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 6,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 21580,
+      "outputTokens": 3098,
+      "costUsd": 0.003272365
+    },
+    {
+      "caseId": "empty-orders",
+      "variant": "with-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 9,
+      "selfChecks": 2,
+      "requests": 5,
+      "inputTokens": 58567,
+      "outputTokens": 3439,
+      "costUsd": 0.0041931699999999995
+    },
+    {
+      "caseId": "checkout-error",
+      "variant": "without-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 15,
+          "message": "Atlas has no \"label\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 16,
+          "message": "Atlas has no \"separator\" component."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/label\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 280,
+      "outputTokens": 5993,
+      "costUsd": 0.0030245
+    },
+    {
+      "caseId": "checkout-error",
+      "variant": "docs-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 9,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 23934,
+      "outputTokens": 9486,
+      "costUsd": 0.0067553249999999995
+    },
+    {
+      "caseId": "checkout-error",
+      "variant": "with-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 11,
+      "selfChecks": 2,
+      "requests": 6,
+      "inputTokens": 80884,
+      "outputTokens": 9739,
+      "costUsd": 0.008258244999999999
+    },
+    {
+      "caseId": "delete-product-dialog",
+      "variant": "without-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 8,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 9,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 10,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 11,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 12,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 13,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 14,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 15,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 194,
+          "message": "The class text-white is a fixed palette color; it ignores the theme."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/alert-dialog\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 279,
+      "outputTokens": 3258,
+      "costUsd": 0.0016569
+    },
+    {
+      "caseId": "delete-product-dialog",
+      "variant": "docs-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 8,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 17473,
+      "outputTokens": 3069,
+      "costUsd": 0.00274564
+    },
+    {
+      "caseId": "delete-product-dialog",
+      "variant": "with-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 8,
+      "selfChecks": 1,
+      "requests": 5,
+      "inputTokens": 52537,
+      "outputTokens": 5884,
+      "costUsd": 0.005500615
+    },
+    {
+      "caseId": "inventory-low-stock",
+      "variant": "without-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "invalid-prop",
+          "line": 205,
+          "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+        }
+      ],
+      "rendered": true,
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 279,
+      "outputTokens": 3781,
+      "costUsd": 0.0019184
+    },
+    {
+      "caseId": "inventory-low-stock",
+      "variant": "docs-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 11,
+      "selfChecks": 0,
+      "requests": 5,
+      "inputTokens": 53463,
+      "outputTokens": 4993,
+      "costUsd": 0.0050498850000000005
+    },
+    {
+      "caseId": "inventory-low-stock",
+      "variant": "with-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 12,
+      "selfChecks": 1,
+      "requests": 5,
+      "inputTokens": 59550,
+      "outputTokens": 8214,
+      "costUsd": 0.006226525
+    },
+    {
+      "caseId": "customer-profile",
+      "variant": "without-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 5,
+          "message": "Atlas has no \"avatar\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 5,
+          "message": "Atlas has no \"avatar\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 15,
+          "message": "Atlas has no \"label\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 16,
+          "message": "Atlas has no \"separator\" component."
+        },
+        {
+          "kind": "invalid-prop",
+          "line": 283,
+          "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/avatar\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 280,
+      "outputTokens": 5346,
+      "costUsd": 0.002701
+    },
+    {
+      "caseId": "customer-profile",
+      "variant": "docs-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 11,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 36500,
+      "outputTokens": 6701,
+      "costUsd": 0.00569348
+    },
+    {
+      "caseId": "customer-profile",
+      "variant": "with-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 14,
+      "selfChecks": 2,
+      "requests": 6,
+      "inputTokens": 97254,
+      "outputTokens": 13852,
+      "costUsd": 0.01066785
+    },
+    {
+      "caseId": "delivery-slot-picker",
+      "variant": "without-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 15,
+          "message": "Atlas has no \"separator\" component."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/separator\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 282,
+      "outputTokens": 4835,
+      "costUsd": 0.0024457
+    },
+    {
+      "caseId": "delivery-slot-picker",
+      "variant": "docs-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 10,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 41929,
+      "outputTokens": 5838,
+      "costUsd": 0.00527947
+    },
+    {
+      "caseId": "delivery-slot-picker",
+      "variant": "with-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 10,
+      "selfChecks": 2,
+      "requests": 5,
+      "inputTokens": 78975,
+      "outputTokens": 13013,
+      "costUsd": 0.010352995
+    },
+    {
+      "caseId": "command-search",
+      "variant": "without-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 276,
+      "outputTokens": 4132,
+      "costUsd": 0.0020935999999999997
+    },
+    {
+      "caseId": "command-search",
+      "variant": "docs-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 6,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 21437,
+      "outputTokens": 4390,
+      "costUsd": 0.00321573
+    },
+    {
+      "caseId": "command-search",
+      "variant": "with-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 6,
+      "selfChecks": 1,
+      "requests": 4,
+      "inputTokens": 26839,
+      "outputTokens": 6620,
+      "costUsd": 0.00477437
+    },
+    {
+      "caseId": "mobile-filters-sheet",
+      "variant": "without-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 8,
+          "message": "Atlas has no \"label\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 9,
+          "message": "Atlas has no \"separator\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 10,
+          "message": "Atlas has no \"slider\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 11,
+          "message": "Atlas has no \"switch\" component."
+        },
+        {
+          "kind": "invalid-prop",
+          "line": 204,
+          "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+        },
+        {
+          "kind": "invalid-prop",
+          "line": 235,
+          "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+        },
+        {
+          "kind": "invalid-prop",
+          "line": 252,
+          "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/label\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 276,
+      "outputTokens": 6217,
+      "costUsd": 0.0031360999999999997
+    },
+    {
+      "caseId": "mobile-filters-sheet",
+      "variant": "docs-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 13,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 39190,
+      "outputTokens": 9050,
+      "costUsd": 0.007056225
+    },
+    {
+      "caseId": "mobile-filters-sheet",
+      "variant": "with-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 12,
+      "selfChecks": 1,
+      "requests": 5,
+      "inputTokens": 63470,
+      "outputTokens": 10368,
+      "costUsd": 0.00850641
+    },
+    {
+      "caseId": "order-detail",
+      "variant": "without-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 23,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 24,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 25,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 26,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 27,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 28,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 29,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 30,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 31,
+          "message": "Atlas has no \"alert-dialog\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 33,
+          "message": "Atlas has no \"separator\" component."
+        },
+        {
+          "kind": "invalid-prop",
+          "line": 173,
+          "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/alert-dialog\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 281,
+      "outputTokens": 5081,
+      "costUsd": 0.0025686
+    },
+    {
+      "caseId": "order-detail",
+      "variant": "docs-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 9,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 17704,
+      "outputTokens": 6532,
+      "costUsd": 0.0046025
+    },
+    {
+      "caseId": "order-detail",
+      "variant": "with-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 11,
+      "selfChecks": 2,
+      "requests": 5,
+      "inputTokens": 56570,
+      "outputTokens": 13553,
+      "costUsd": 0.00920237
+    },
+    {
+      "caseId": "settings-store",
+      "variant": "without-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 15,
+          "message": "Atlas has no \"label\" component."
+        },
+        {
+          "kind": "unknown-component",
+          "line": 16,
+          "message": "Atlas has no \"switch\" component."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/label\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 282,
+      "outputTokens": 7098,
+      "costUsd": 0.0035772
+    },
+    {
+      "caseId": "settings-store",
+      "variant": "docs-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 9,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 33390,
+      "outputTokens": 5412,
+      "costUsd": 0.004843885
+    },
+    {
+      "caseId": "settings-store",
+      "variant": "with-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 11,
+      "selfChecks": 2,
+      "requests": 6,
+      "inputTokens": 79902,
+      "outputTokens": 11420,
+      "costUsd": 0.008781645
+    },
+    {
+      "caseId": "loading-orders",
+      "variant": "without-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 262,
+      "outputTokens": 4583,
+      "costUsd": 0.0023177
+    },
+    {
+      "caseId": "loading-orders",
+      "variant": "docs-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 8,
+      "selfChecks": 0,
+      "requests": 5,
+      "inputTokens": 46810,
+      "outputTokens": 5078,
+      "costUsd": 0.004874285000000001
+    },
+    {
+      "caseId": "loading-orders",
+      "variant": "with-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 9,
+      "selfChecks": 1,
+      "requests": 5,
+      "inputTokens": 39287,
+      "outputTokens": 6334,
+      "costUsd": 0.00420334
+    },
+    {
+      "caseId": "supplier-invite",
+      "variant": "without-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 7,
+          "message": "Atlas has no \"label\" component."
+        },
+        {
+          "kind": "no-pills",
+          "line": 174,
+          "message": "rounded-full turns this <li> into a pill."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/label\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 279,
+      "outputTokens": 5207,
+      "costUsd": 0.0026314
+    },
+    {
+      "caseId": "supplier-invite",
+      "variant": "docs-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 11,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 36094,
+      "outputTokens": 6480,
+      "costUsd": 0.005593755
+    },
+    {
+      "caseId": "supplier-invite",
+      "variant": "with-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 11,
+      "selfChecks": 1,
+      "requests": 5,
+      "inputTokens": 60858,
+      "outputTokens": 8976,
+      "costUsd": 0.00726104
+    },
+    {
+      "caseId": "promotions-list",
+      "variant": "without-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 14,
+          "message": "Atlas has no \"label\" component."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/label\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 284,
+      "outputTokens": 5629,
+      "costUsd": 0.0028429
+    },
+    {
+      "caseId": "promotions-list",
+      "variant": "docs-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 9,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 41035,
+      "outputTokens": 4425,
+      "costUsd": 0.0045036550000000005
+    },
+    {
+      "caseId": "promotions-list",
+      "variant": "with-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 9,
+      "selfChecks": 1,
+      "requests": 4,
+      "inputTokens": 30472,
+      "outputTokens": 5734,
+      "costUsd": 0.004135055
+    },
+    {
+      "caseId": "refund-success",
+      "variant": "without-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 14,
+          "message": "Atlas has no \"separator\" component."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 100,
+          "message": "The class text-emerald-600 is a fixed palette color; it ignores the theme."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/separator\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 279,
+      "outputTokens": 4106,
+      "costUsd": 0.0020809
+    },
+    {
+      "caseId": "refund-success",
+      "variant": "docs-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 8,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 23514,
+      "outputTokens": 3353,
+      "costUsd": 0.0036461
+    },
+    {
+      "caseId": "refund-success",
+      "variant": "with-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 8,
+      "selfChecks": 1,
+      "requests": 4,
+      "inputTokens": 40858,
+      "outputTokens": 4226,
+      "costUsd": 0.0044329750000000005
+    },
+    {
+      "caseId": "staff-permissions",
+      "variant": "without-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 292,
+      "outputTokens": 3609,
+      "costUsd": 0.0018337
+    },
+    {
+      "caseId": "staff-permissions",
+      "variant": "docs-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 10,
+      "selfChecks": 0,
+      "requests": 4,
+      "inputTokens": 27868,
+      "outputTokens": 4637,
+      "costUsd": 0.0037867200000000004
+    },
+    {
+      "caseId": "staff-permissions",
+      "variant": "with-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [
+          {
+            "kind": "invalid-prop",
+            "line": 63,
+            "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+          }
+        ],
+        "rendered": true,
+        "valid": false
+      },
+      "toolCalls": 11,
+      "selfChecks": 2,
+      "requests": 6,
+      "inputTokens": 60660,
+      "outputTokens": 8143,
+      "costUsd": 0.006094550000000001
+    },
+    {
+      "caseId": "offline-banner",
+      "variant": "without-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 24,
+          "message": "Atlas has no \"separator\" component."
+        },
+        {
+          "kind": "invalid-prop",
+          "line": 233,
+          "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/separator\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 274,
+      "outputTokens": 10154,
+      "costUsd": 0.005104399999999999
+    },
+    {
+      "caseId": "offline-banner",
+      "variant": "docs-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "invalid-prop",
+          "line": 396,
+          "message": "Button has no size \"sm\". It accepts: default, lg, icon."
+        }
+      ],
+      "rendered": true,
+      "valid": false,
+      "toolCalls": 10,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 24759,
+      "outputTokens": 12868,
+      "costUsd": 0.00854347
+    },
+    {
+      "caseId": "offline-banner",
+      "variant": "with-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 13,
+      "selfChecks": 1,
+      "requests": 5,
+      "inputTokens": 68353,
+      "outputTokens": 16651,
+      "costUsd": 0.012313830000000001
+    },
+    {
+      "caseId": "weekly-report-card",
+      "variant": "without-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [
+        {
+          "kind": "unknown-component",
+          "line": 14,
+          "message": "Atlas has no \"separator\" component."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 83,
+          "message": "The class border-emerald-500/40 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 83,
+          "message": "The class text-emerald-600 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 83,
+          "message": "The class dark:text-emerald-400 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 84,
+          "message": "The class border-red-500/40 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 84,
+          "message": "The class text-red-600 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 84,
+          "message": "The class dark:text-red-400 is a fixed palette color; it ignores the theme."
+        },
+        {
+          "kind": "hard-coded-color",
+          "line": 196,
+          "message": "The class text-amber-500 is a fixed palette color; it ignores the theme."
+        }
+      ],
+      "rendered": false,
+      "renderError": "cannot resolve import \"@/components/ui/separator\"",
+      "valid": false,
+      "toolCalls": 0,
+      "selfChecks": 0,
+      "requests": 1,
+      "inputTokens": 280,
+      "outputTokens": 5381,
+      "costUsd": 0.0027185
+    },
+    {
+      "caseId": "weekly-report-card",
+      "variant": "docs-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "toolCalls": 8,
+      "selfChecks": 0,
+      "requests": 3,
+      "inputTokens": 22246,
+      "outputTokens": 6447,
+      "costUsd": 0.00512591
+    },
+    {
+      "caseId": "weekly-report-card",
+      "variant": "with-mcp",
+      "run": 3,
+      "hasCode": true,
+      "issues": [],
+      "rendered": true,
+      "valid": true,
+      "firstDraft": {
+        "issues": [],
+        "rendered": true,
+        "valid": true
+      },
+      "toolCalls": 9,
+      "selfChecks": 1,
+      "requests": 4,
+      "inputTokens": 45862,
+      "outputTokens": 9717,
+      "costUsd": 0.006074145
+    }
+  ]
+}
