@@ -8,17 +8,18 @@ there changes this page in the same PR.
 
 ## Running it
 
-| Command                                           | Transport                                              |
-| ------------------------------------------------- | ------------------------------------------------------ |
-| `npx -y @leonfpontes/design-system-mcp`           | stdio (Claude Code, Claude Desktop, Cursor)            |
-| `npx -y @leonfpontes/design-system-mcp --http`    | HTTP on `http://127.0.0.1:8000/mcp` (`PORT` to change) |
-| `npx -y @leonfpontes/design-system-mcp --check`   | prints the ready line and exits 0                      |
-| `npx -y @leonfpontes/design-system-mcp --version` | prints the version                                     |
+| Command                                           | Transport                                                                                |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `npx -y @leonfpontes/design-system-mcp`           | stdio (Claude Code, Claude Desktop, Cursor)                                              |
+| `npx -y @leonfpontes/design-system-mcp --http`    | HTTP on `http://127.0.0.1:8000/mcp` (`PORT` to change)                                   |
+| `npx -y @leonfpontes/design-system-mcp --check`   | prints the ready line and exits 0                                                        |
+| `npx -y @leonfpontes/design-system-mcp --version` | prints the version                                                                       |
+| `npx -y @leonfpontes/design-system-mcp validate`  | no server: [the `validate_screen` check on files](#the-same-check-from-the-command-line) |
 
 On start the server prints one line (stderr on stdio, so the protocol on stdout stays clean):
 
 ```
-Atlas MCP ready · 0.3.0 · 5 tools · 22 components · 77 tokens · stdio
+Atlas MCP ready · 0.5.0 · 5 tools · 22 components · 77 tokens · stdio
 ```
 
 If it can't start, it prints `Atlas didn't start: <reason>` and what to check, and exits 1.
@@ -109,16 +110,51 @@ Input `{ code: string (1–100 000 characters), filename?: string }`: the whole 
   issueCount: number,
   issues: { line: number, column: number, rule: RuleId, message: string, fix: string }[],
   summary: string          // "4 issues: 1 hard-coded-color, …" or "0 issues: …"
+                           // RuleId: one of the 12 ids below
 }
 ```
 
 Lines and columns start at 1. A file that doesn't parse → `isError: true`,
 `validate_screen couldn't parse the file at line N: …`.
 
+### The same check from the command line
+
+`validate` runs the same function as the tool, without MCP ([`mcp/src/validate-cli.ts`](../mcp/src/validate-cli.ts)):
+
+| Call                                 | Checks                                                                                                    | Exit code                                                                                                         |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `validate <file...>`                 | each `.jsx` / `.tsx` file (others skipped, noted on stderr)                                               | 0 no issues · 1 issues · 2 a file couldn't be checked, bad usage                                                  |
+| `validate --json <file...>`          | the same, as `{ issueCount, files: [{ file, …result }] }`                                                 | the same                                                                                                          |
+| `validate --fix <file...>`           | the same, after writing the fixes with one answer into the file                                           | 0 nothing left · 1 issues left · 2 a file couldn't be checked or written                                          |
+| `validate --format github <file...>` | the same, as GitHub Actions annotations: `::error file=…,line=…,col=…,title=<rule>::<message> Fix: <fix>` | the same                                                                                                          |
+| `validate` with hook JSON on stdin   | `tool_input.file_path` of a Claude Code `PostToolUse` hook                                                | 0 clean or not a screen · 2 issues or no parse, on stderr for the agent · 1 bad hook input or file over the limit |
+
+Output per issue: `file:line:column  rule  message`, then `fix: …`. `--json`, `--fix` and
+`--format` need file names: with hook JSON on stdin the command only reports, and never writes.
+
+`--fix` writes only two kinds of change, both with a single right answer
+([ADR 0006](adr/0006-usage-rules-and-fix.md)):
+
+- a hex equal to the light value of exactly one token (`ring`, `chart-*`, `sidebar-*` and
+  `code-*` don't count): `bg-[#00745a]` → `bg-success`, `color: '#00745a'` → `var(--success)`;
+  variants (`hover:`) and opacity (`/50`) are kept;
+- an import from Atlas internals whose names are all Atlas exports, replaced by the public line.
+
+A hex several tokens share (`#0b5cad` is `primary` and `info`), a value that only matches the
+dark theme, `rgb()`, palette classes and every usage rule stay suggestions. It prints the fixed
+issues with their lines before the fix, then what is left; `--json` adds `fixedCount` and a
+`fixed` list per file. A file with nothing to fix is not written.
+
+The README section
+[Run the check on every edit](../README.md#run-the-check-on-every-edit-claude-code-hook) has the
+hook settings.
+
 ## Rules of `validate_screen`
 
-The four ids are public: the evaluation counts them (`ISSUE_KINDS` in `evals/src/contracts.ts`,
+The 12 ids are public: the evaluation counts them (`ISSUE_KINDS` in `evals/src/contracts.ts`,
 kept equal by `tests/repo.test.ts`) and the Storybook page "validate_screen rules" documents them.
+The first four check the code ([ADR 0003](adr/0003-validate-screen.md)). The other eight are usage
+rules of the manifest, under the same id ([ADR 0006](adr/0006-usage-rules-and-fix.md)).
 
 | Rule id             | Flags                                                                                                                                                                                                                                                  | Fix it suggests                                                                                                                         |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -127,9 +163,25 @@ kept equal by `tests/repo.test.ts`) and the Storybook page "validate_screen rule
 | `invalid-prop`      | A literal value of an enum prop that the component doesn't accept (`<Badge variant="green">`)                                                                                                                                                          | The closest accepted value (`green` → `success`, `primary` → `default`)                                                                 |
 | `internal-import`   | Imports from Atlas internals (`…/src`, `/dist`, `/internal`, `/lib`) or straight from Radix                                                                                                                                                            | The public import line                                                                                                                  |
 
+Usage rules (0.5.0):
+
+| Rule id                   | Flags                                                                                                                                                                 | Passes                                                                                                                                                      |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `one-primary-action`      | Two or more `Button`s with the default variant (no `variant`, or `"default"`) under the same parent element                                                           | Buttons under other parents, in branches of a condition or in a `.map` callback; wrappers with `asChild` are see-through                                    |
+| `status-color-icon-text`  | A `Badge` with `success`, `warning`, `info` or `destructive` and no words; an `Alert` with one of those variants and no icon or no words                              | A Badge with words and no icon (`<Badge variant="success">Paid</Badge>`); dynamic children                                                                  |
+| `visible-labels`          | An `Input`, `Textarea` or `SelectTrigger` with no `label`/`Label` around it, no `htmlFor` equal to its `id`, no non-empty `aria-label` or `aria-labelledby`           | A field wrapper of the file (`*Field`, `FormItem`, `FormGroup`, `FormControl`) with a non-empty `label` prop; spread props; `type="hidden"`                 |
+| `confirm-destructive`     | A `Button variant="destructive"` outside a `Dialog`                                                                                                                   | The `DialogTrigger` and the button inside the Dialog; a button whose `onClick` sets the `open` state of the file's confirm Dialog (`setOpen`, `setPending`) |
+| `borders-not-shadows`     | `shadow-*`, `drop-shadow-*`, `inset-shadow-*` classes and `style.boxShadow` on a surface                                                                              | `shadow-none`, `shadow-overlay`, overlay contents (`DialogContent`, `SheetContent`…), `shadow-xs` on a control other than Badge                             |
+| `no-pills`                | `rounded-full` on a control or a Badge, or on any element with horizontal padding (`px-*`)                                                                            | Fixed squares (`size-9`, or equal `h-10 w-10`; not `full` or `fit`): avatars, dots, icon buttons; `Button size="icon"`                                      |
+| `amber-means-example`     | A Badge whose words say example, sample or demo data without `variant="warning"`; a warning background, border, ring or gradient outside a Badge, an Alert or an icon | `text-warning` on words, warning icons, the example dot (a square up to 16 px, `size-4`)                                                                    |
+| `labels-say-what-happens` | A button whose whole static text is OK, Okay, Submit, Yes, No, Click here, Click or Here                                                                              | Text with an object ("Submit order"); dynamic text                                                                                                          |
+
+Not checked: `tables-for-data` and `toast-confirms-alert-explains`, which depend on what the content
+means. `search_usage` still returns them.
+
 What it does not check: dynamic values (`variant={v}`), prop names outside the manifest (Atlas
-components accept the HTML attributes of their element), and anything at runtime. The render test
-of the evaluation covers that.
+components accept the HTML attributes of their element), class names built at runtime, and
+anything at runtime. The render test of the evaluation covers part of that.
 
 ## Manifest
 

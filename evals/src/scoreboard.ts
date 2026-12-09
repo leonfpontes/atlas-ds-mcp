@@ -137,6 +137,8 @@ export function toMarkdown(s: Scoreboard): string {
   const d = s.variants['docs-mcp']
   const m = s.variants['with-mcp']
   const draft = m.firstDraft
+  // A variant left out with --variants has no screens: say so instead of showing zeros.
+  const cell = (v: VariantSummary, text: string) => (v.screens + v.failed ? text : 'not run')
   const row = (label: string, cells: string[]) => `| ${label} | ${cells.join(' | ')} |`
   const issueCounts = (variant: Variant) => {
     const counts = new Map<string, number>()
@@ -165,36 +167,41 @@ export function toMarkdown(s: Scoreboard): string {
     '| Metric | Without Atlas | Lookups only | Full server: first draft | Full server: final |',
     '| --- | --- | --- | --- | --- |',
     row('Valid screens', [
-      pm(w.validPercent, w.stdDev.validPercent, '%'),
-      pm(d.validPercent, d.stdDev.validPercent, '%'),
+      cell(w, pm(w.validPercent, w.stdDev.validPercent, '%')),
+      cell(d, pm(d.validPercent, d.stdDev.validPercent, '%')),
       draft ? pm(draft.validPercent, draft.stdDev.validPercent, '%') : '—',
-      pm(m.validPercent, m.stdDev.validPercent, '%'),
+      cell(m, pm(m.validPercent, m.stdDev.validPercent, '%')),
     ]),
     row('Render test passed', [
-      pm(w.renderedPercent, w.stdDev.renderedPercent, '%'),
-      pm(d.renderedPercent, d.stdDev.renderedPercent, '%'),
+      cell(w, pm(w.renderedPercent, w.stdDev.renderedPercent, '%')),
+      cell(d, pm(d.renderedPercent, d.stdDev.renderedPercent, '%')),
       draft ? pm(draft.renderedPercent, draft.stdDev.renderedPercent, '%') : '—',
-      pm(m.renderedPercent, m.stdDev.renderedPercent, '%'),
+      cell(m, pm(m.renderedPercent, m.stdDev.renderedPercent, '%')),
     ]),
     row('Issues per screen', [
-      pm(w.issuesPerScreen, w.stdDev.issuesPerScreen),
-      pm(d.issuesPerScreen, d.stdDev.issuesPerScreen),
+      cell(w, pm(w.issuesPerScreen, w.stdDev.issuesPerScreen)),
+      cell(d, pm(d.issuesPerScreen, d.stdDev.issuesPerScreen)),
       draft ? pm(draft.issuesPerScreen, draft.stdDev.issuesPerScreen) : '—',
-      pm(m.issuesPerScreen, m.stdDev.issuesPerScreen),
+      cell(m, pm(m.issuesPerScreen, m.stdDev.issuesPerScreen)),
     ]),
     row('Tokens per screen', [
-      pm(w.tokensPerScreen, w.stdDev.tokensPerScreen),
-      pm(d.tokensPerScreen, d.stdDev.tokensPerScreen),
+      cell(w, pm(w.tokensPerScreen, w.stdDev.tokensPerScreen)),
+      cell(d, pm(d.tokensPerScreen, d.stdDev.tokensPerScreen)),
       '—',
-      pm(m.tokensPerScreen, m.stdDev.tokensPerScreen),
+      cell(m, pm(m.tokensPerScreen, m.stdDev.tokensPerScreen)),
     ]),
     row('Tool calls per screen', [
-      String(w.toolCallsPerScreen),
-      String(d.toolCallsPerScreen),
+      cell(w, String(w.toolCallsPerScreen)),
+      cell(d, String(d.toolCallsPerScreen)),
       '—',
-      `${m.toolCallsPerScreen} (${m.selfChecksPerScreen} validate_screen)`,
+      cell(m, `${m.toolCallsPerScreen} (${m.selfChecksPerScreen} validate_screen)`),
     ]),
-    row(`Cost per run (${s.cases} screens)`, [usd(w.costUsd), usd(d.costUsd), '—', usd(m.costUsd)]),
+    row(`Cost per run (${s.cases} screens)`, [
+      cell(w, usd(w.costUsd)),
+      cell(d, usd(d.costUsd)),
+      '—',
+      cell(m, usd(m.costUsd)),
+    ]),
     '',
     'The first draft is the file the model sent to its first `validate_screen` call (or its final file when it never called it).',
     '',

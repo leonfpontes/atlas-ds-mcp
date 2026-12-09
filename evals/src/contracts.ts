@@ -9,6 +9,14 @@ export const ISSUE_KINDS = [
   'unknown-component',
   'invalid-prop',
   'internal-import',
+  'one-primary-action',
+  'status-color-icon-text',
+  'visible-labels',
+  'confirm-destructive',
+  'borders-not-shadows',
+  'no-pills',
+  'amber-means-example',
+  'labels-say-what-happens',
 ] as const
 
 export const EvalCaseSchema = v.object({

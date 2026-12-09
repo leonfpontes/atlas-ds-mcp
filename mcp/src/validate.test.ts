@@ -39,12 +39,27 @@ describe('validate_screen · the canonical diff', () => {
       valid: true,
       issueCount: 0,
       issues: [],
-      summary: '0 issues: tokens only, Atlas components, valid props, public imports.',
+      summary: '0 issues: tokens only, Atlas components, valid props, public imports and the usage rules.',
     })
   })
 
-  it('exposes exactly the four public rule ids', () => {
-    expect(RULE_IDS).toEqual(['hard-coded-color', 'unknown-component', 'invalid-prop', 'internal-import'])
+  it('exposes the four checks of 0.1.0, then the eight usage rules, with the manifest ids', () => {
+    expect(RULE_IDS).toEqual([
+      'hard-coded-color',
+      'unknown-component',
+      'invalid-prop',
+      'internal-import',
+      'one-primary-action',
+      'status-color-icon-text',
+      'visible-labels',
+      'confirm-destructive',
+      'borders-not-shadows',
+      'no-pills',
+      'amber-means-example',
+      'labels-say-what-happens',
+    ])
+    const manifestRules = data.manifest.rules.map((r) => r.id)
+    for (const id of RULE_IDS.slice(4)) expect(manifestRules).toContain(id)
   })
 })
 

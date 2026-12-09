@@ -6,7 +6,9 @@
 // the file before its first validate_screen call).
 //
 //   ANTHROPIC_API_KEY=… pnpm eval [--runs 3] [--budget 3] [--limit 5] [--cases a,b] [--concurrency 6]
-//                                 [--render components|stand-ins]
+//                                 [--render components|stand-ins] [--model claude-haiku-5-5]
+//                                 [--cases-file cases.json] [--variants without-mcp,docs-mcp,with-mcp]
+//                                 [--out evals/results]
 //
 // --budget is the limit for the whole command, every run included.
 //
@@ -29,7 +31,7 @@ import {
 import { Budget, BudgetExceeded, generateScreen, type Generation } from './generate.js'
 import { gradeScreen } from './grade.js'
 import { connectStdio } from './mcp-client.js'
-import { MODEL } from './pricing.js'
+import { isModel, MODEL, MODELS } from './pricing.js'
 import { loadPrompts } from './prompts.js'
 import { REPO_ROOT, renderScreen, UI_DIST } from './render.js'
 import { summarize, toMarkdown } from './scoreboard.js'
@@ -44,6 +46,9 @@ const { values: args } = parseArgs({
     render: { type: 'string', default: 'components' },
     concurrency: { type: 'string', default: '6' },
     out: { type: 'string', default: path.join(EVALS, 'results') },
+    model: { type: 'string', default: MODEL },
+    'cases-file': { type: 'string', default: 'cases.json' },
+    variants: { type: 'string', default: VARIANTS.join(',') },
   },
 })
 
@@ -66,13 +71,28 @@ if (renderMode === 'components' && !existsSync(UI_DIST)) {
 }
 const render = (code: string) => renderScreen(code, { mode: renderMode })
 
-let cases: EvalCase[] = parseCases(JSON.parse(readFileSync(path.join(EVALS, 'cases.json'), 'utf8')))
+const model = args.model ?? MODEL
+if (!isModel(model)) {
+  console.error(
+    `--model must be one of ${MODELS.join(', ')}, not ${model}: a model without prices is refused`,
+  )
+  process.exit(1)
+}
+const variants = (args.variants ?? '').split(',').map((v) => v.trim()) as Variant[]
+if (!variants.length || variants.some((v) => !(VARIANTS as readonly string[]).includes(v))) {
+  console.error(`--variants takes ${VARIANTS.join(', ')}, not ${args.variants}`)
+  process.exit(1)
+}
+
+let cases: EvalCase[] = parseCases(
+  JSON.parse(readFileSync(path.resolve(EVALS, args['cases-file'] ?? 'cases.json'), 'utf8')),
+)
 if (args.cases) {
   const wanted = new Set(args.cases.split(','))
   cases = cases.filter((c) => wanted.has(c.id))
 }
 if (args.limit) cases = cases.slice(0, Number(args.limit))
-const budget = new Budget(Number(args.budget))
+const budget = new Budget(Number(args.budget), model)
 const concurrency = Math.max(1, Number(args.concurrency))
 const runs = Math.max(1, Number(args.runs))
 const prompts = loadPrompts(path.join(EVALS, 'prompts'))
@@ -80,13 +100,13 @@ const mcp = await connectStdio(process.execPath, [path.join(REPO_ROOT, 'mcp/dist
 const createMessage = createClient({ apiKey })
 
 console.log(
-  `Atlas eval · ${MODEL} · ${cases.length} cases × ${VARIANTS.length} variants × ${runs} runs · Atlas v${mcp.serverVersion} · prompts ${prompts.version} · render ${renderMode} · limit $${budget.limitUsd}`,
+  `Atlas eval · ${model} · ${cases.length} cases × ${variants.length} variants × ${runs} runs · Atlas v${mcp.serverVersion} · prompts ${prompts.version} · render ${renderMode} · limit $${budget.limitUsd}`,
 )
 
 // One run at a time, and the variants of a case back to back, so a stop still compares like with like.
 type Job = { c: EvalCase; variant: Variant; run: number }
 const jobs: Job[] = Array.from({ length: runs }, (_, i) => i + 1).flatMap((run) =>
-  cases.flatMap((c) => VARIANTS.map((variant) => ({ c, variant, run }))),
+  cases.flatMap((c) => variants.map((variant) => ({ c, variant, run }))),
 )
 const screensDir = path.join(args.out, 'screens')
 rmSync(screensDir, { recursive: true, force: true })
@@ -171,7 +191,7 @@ mcp.close()
 const scoreboard = summarize(
   results,
   {
-    model: MODEL,
+    model,
     runAt: new Date().toISOString(),
     atlasVersion: mcp.serverVersion,
     promptVersion: prompts.version,

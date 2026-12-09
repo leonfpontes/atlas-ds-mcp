@@ -4,6 +4,36 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [0.5.0] · 2026-12-07
+
+### Added
+
+- `@leonfpontes/design-system-mcp` 0.5.0: `validate_screen` checks 8 usage rules of the manifest, under their own ids: `one-primary-action`, `status-color-icon-text`, `visible-labels`, `confirm-destructive`, `borders-not-shadows`, `no-pills`, `amber-means-example` and `labels-say-what-happens`. With the four checks of 0.1.0 it covers 10 of the 12 rules; `tables-for-data` and `toast-confirms-alert-explains` depend on what the content means and stay unchecked ([ADR 0006](docs/adr/0006-usage-rules-and-fix.md)). A rule stays silent when a value is dynamic.
+- `validate --fix` writes only the fixes with one answer: a hex equal to the value of one token, and an internal Atlas import replaced by its public line. It prints what it fixed and what is left; the hook never writes.
+- `validate --format github` prints GitHub Actions annotations (`::error file=…,line=…`) for a CI step, with no extra action.
+- Calibration test: the reference screens pass with 0 issues, and of the 195 evaluation screens valid under 0.4.0 only one is flagged (a hand-made card with `shadow-sm`, confirmed by reading it). Each rule has failing and passing cases, guarded by mutants.
+- Evaluation of the usage rules, before `--fix` (`evals/results/rules-0.5.0/`): Haiku 5.5 on the 20 official cases and 16 rule cases (3 runs), Opus 5.5 on the rule cases (1 run). Without Atlas 6.7% (official) and 31–37.5% (rule cases) of screens break a new rule; with the full server 0%. `--fix` corrected 0: the models wrote palette classes, not token hexes. The Claude Code hook measurement (`evals/results/claude-code/`): a shipped file nothing checked in 0 of 60 sessions with the hook, 2 of 60 without.
+- `--fix` keeps an aliased import (`Button as SaveButton`).
+- Docs: the rule table and the limits in the README, ADR 0006, `docs/API.md`, and the Storybook page "validate_screen rules" with all 12 rules, the two left out and `--fix`.
+- `@leonfpontes/atlas-ui` and `@leonfpontes/atlas-tokens` 0.5.0: no component or token changes; the three packages keep one version.
+
+### Changed
+
+- The hook in the README starts with `cd "$CLAUDE_PROJECT_DIR"`, so npx uses the project's version from any subfolder; the pre-commit and CI lines use `xargs -0 -r` and skip the check when no screen changed.
+- `validate_screen` answers `<Label>` with the native `<label htmlFor>`, since Atlas has no Label component; it used to suggest Badge.
+- The `validate_screen` tool description lists the usage rules, so the agent knows what the check covers.
+
+## [0.4.0] · 2026-12-07
+
+### Added
+
+- `@leonfpontes/design-system-mcp` 0.4.0: `npx -y @leonfpontes/design-system-mcp validate <file...>` runs the `validate_screen` check without MCP, with the same function, limits and messages. It prints `file:line:column  rule  message` and the fix for each issue, skips files that are not `.jsx` or `.tsx`, and exits 0 with no issues, 1 with issues and 2 when a file or folder can't be checked; `--json` prints the tool's result per file.
+- The same command is a Claude Code `PostToolUse` hook: it reads the edited file from the hook JSON on stdin and, when the screen has issues or doesn't parse, exits 2 with them on stderr, so the agent gets them after every edit even when it skips `validate_screen`. A clean screen or another file adds nothing. The README section "Run the check on every edit (Claude Code hook)" has the settings and the pre-commit and CI lines.
+- `tests/validate-hook-built.test.ts` runs the README commands against the build the way Claude Code and git run them; the unit tests compare the command with `validate_screen` field by field.
+- `@leonfpontes/atlas-ui` and `@leonfpontes/atlas-tokens` 0.4.0: no changes; the three packages keep one version.
+
+## [0.3.0] · 2026-11-27
+
 ### Added
 
 - `@leonfpontes/atlas-ui` 0.3.0: Checkbox, Toggle Group, Hover Card, Collapsible, Breadcrumb and Scroll Area from the shadcn/ui source with the Atlas theme (Checkbox keeps the 16 px box inside a 40 px target, 44 on touch; Toggle Group is the joined segmented control and `type="single"` never empties; Hover Card opens after 300 ms and on focus; Breadcrumb uses a slash and leaves the current page as plain text; Scroll Area shows its scrollbar whenever the content overflows and becomes a named region with `aria-label`), each with stories, a docs page, component and axe tests and a manifest entry.
