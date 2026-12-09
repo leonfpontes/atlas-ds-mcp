@@ -29,7 +29,7 @@ const TOOLS = [
   ],
   [
     'validate_screen',
-    'Checks a JSX or TSX file against the four rules and returns each issue with its fix.',
+    'Checks a JSX or TSX file against 12 rules (the code and the usage rules) and returns each issue with its fix.',
     '{ code: string } · up to 100,000 characters',
     '{ valid, issueCount, issues: { line, column, rule, message, fix }[], summary }',
   ],

@@ -1,15 +1,25 @@
-// validate_screen: reads a JSX or TSX file and reports the four mistakes coding
-// agents make with a design system. Each issue has a line, a rule id and a fix
-// the agent can apply. Rule ids are public (docs/API.md); renaming one is breaking.
+// validate_screen: reads a JSX or TSX file and reports the mistakes coding agents make with a
+// design system: four about the code (colors, components, props, imports) and the usage rules of
+// the manifest that the file alone can show (usage-rules.ts). Each issue has a line, a rule id and
+// a fix the agent can apply. Rule ids are public (docs/API.md); renaming one is breaking.
 //
 // The file is parsed, not matched with regular expressions, so an order number
 // like "#1042" in the text is never mistaken for a color.
 
 import { parse } from '@babel/parser'
 
+import { at, isNode, literalOf, strings, walk, type Node } from './ast.js'
 import { importLine, type ComponentEntry, type Manifest } from './manifest.js'
+import { checkUsageRules, USAGE_RULE_IDS } from './usage-rules.js'
 
-export const RULE_IDS = ['hard-coded-color', 'unknown-component', 'invalid-prop', 'internal-import'] as const
+/** The four checks of 0.1.0, then the eight usage rules of the manifest (same ids). */
+export const RULE_IDS = [
+  'hard-coded-color',
+  'unknown-component',
+  'invalid-prop',
+  'internal-import',
+  ...USAGE_RULE_IDS,
+] as const
 export type RuleId = (typeof RULE_IDS)[number]
 
 export interface Issue {
@@ -41,51 +51,6 @@ export interface TokenColor {
   name: string
   light: string
   dark: string
-}
-
-// ── Syntax tree helpers ────────────────────────────────────────────────────
-
-interface Loc {
-  start: { line: number; column: number }
-}
-interface Node {
-  type: string
-  loc?: Loc
-  [key: string]: unknown
-}
-
-const isNode = (x: unknown): x is Node =>
-  typeof x === 'object' && x !== null && typeof (x as Node).type === 'string'
-
-function children(node: Node): Node[] {
-  const out: Node[] = []
-  for (const [key, value] of Object.entries(node)) {
-    if (key === 'loc' || key === 'start' || key === 'end' || key === 'extra') continue
-    if (Array.isArray(value)) {
-      for (const item of value) if (isNode(item)) out.push(item)
-    } else if (isNode(value)) {
-      out.push(value)
-    }
-  }
-  return out
-}
-
-function walk(node: Node, visit: (node: Node) => void) {
-  visit(node)
-  for (const child of children(node)) walk(child, visit)
-}
-
-const at = (node: Node) => ({ line: node.loc?.start.line ?? 1, column: (node.loc?.start.column ?? 0) + 1 })
-
-/** Every string literal (and the static parts of template literals) under a node. */
-function strings(node: Node): { value: string; node: Node }[] {
-  const out: { value: string; node: Node }[] = []
-  walk(node, (n) => {
-    if (n.type === 'StringLiteral') out.push({ value: n.value as string, node: n })
-    if (n.type === 'TemplateElement')
-      out.push({ value: (n.value as { cooked?: string; raw: string }).raw, node: n })
-  })
-  return out
 }
 
 /** Names a pattern binds: `x`, `{ a, b: c }`, `[d, ...e]`, `f = 1`. */
@@ -201,6 +166,10 @@ function normalizeHex(hex: string): string {
     : `#${h.slice(0, 6)}`
 }
 
+// Tokens --fix never writes: the focus ring, chart series, the sidebar and the code block of the
+// docs repeat or serve other colors, so a hex equal to one of them has no single answer on a screen.
+const ALIAS_TOKEN = /^(ring|chart-.*|sidebar.*|code-.*)$/
+
 // When several tokens share a color, the one a screen should name.
 const PREFERRED_TOKENS = [
   'primary',
@@ -236,7 +205,6 @@ const SYNONYMS: Record<string, string> = {
   chip: 'Badge',
   tag: 'Badge',
   pill: 'Badge',
-  label: 'Badge',
   status: 'Badge',
   snackbar: 'Sonner',
   notification: 'Sonner',
@@ -257,6 +225,14 @@ const SYNONYMS: Record<string, string> = {
   hint: 'Tooltip',
   iconbutton: 'Button',
   link: 'Button',
+  segmented: 'ToggleGroup',
+  segmentedcontrol: 'ToggleGroup',
+  buttongroup: 'ToggleGroup',
+  accordion: 'Collapsible',
+  disclosure: 'Collapsible',
+  expander: 'Collapsible',
+  scrollview: 'ScrollArea',
+  scrollable: 'ScrollArea',
 }
 
 const FOREIGN_UI =
@@ -269,6 +245,14 @@ const RADIX_TO_ATLAS: Record<string, string> = {
   tabs: 'Tabs',
   tooltip: 'Tooltip',
   toast: 'Sonner',
+  progress: 'Progress',
+  checkbox: 'Checkbox',
+  toggle: 'ToggleGroup',
+  'toggle-group': 'ToggleGroup',
+  'hover-card': 'HoverCard',
+  collapsible: 'Collapsible',
+  accordion: 'Collapsible',
+  'scroll-area': 'ScrollArea',
 }
 
 function distance(a: string, b: string): number {
@@ -312,7 +296,17 @@ function closestValue(value: string, allowed: string[]): string | undefined {
   return ranked[0] && ranked[0][1] <= 2 ? ranked[0][0] : undefined
 }
 
+const ICON_SOURCE =
+  /^(lucide-react|lucide|@heroicons\/react(\/.*)?|react-icons(\/.*)?|@radix-ui\/react-icons|@tabler\/icons-react|@phosphor-icons\/react|phosphor-react)$/
+
 // ── The validator ───────────────────────────────────────────────────────────
+
+/** A change --fix can make: replace code[start, end) with text. Only for fixes with one answer. */
+export interface Edit {
+  start: number
+  end: number
+  text: string
+}
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
 
@@ -321,6 +315,15 @@ export function validateScreen(
   manifest: Manifest,
   tokenColors: TokenColor[] = [],
 ): ValidationResult {
+  return analyzeScreen(code, manifest, tokenColors).result
+}
+
+/** validate_screen, plus the edits that fix the issues with a single answer (for --fix). */
+export function analyzeScreen(
+  code: string,
+  manifest: Manifest,
+  tokenColors: TokenColor[] = [],
+): { result: ValidationResult; edits: Map<Issue, Edit> } {
   let ast: Node
   try {
     ast = parse(code, {
@@ -334,8 +337,24 @@ export function validateScreen(
   }
 
   const issues: Issue[] = []
-  const report = (node: Node, rule: RuleId, message: string, fix: string) =>
-    issues.push({ ...at(node), rule, message, fix })
+  const edits = new Map<Issue, Edit>()
+  const report = (node: Node, rule: RuleId, message: string, fix: string, edit?: Edit) => {
+    const issue = { ...at(node), rule, message, fix }
+    issues.push(issue)
+    if (edit) edits.set(issue, edit)
+  }
+  /** Where `needle` (its nth copy in the node's value) sits in the source, for an edit. */
+  const locate = (node: Node, value: string, index: number, needle: string): number | undefined => {
+    if (typeof node.start !== 'number' || typeof node.end !== 'number') return undefined
+    const raw = code.slice(node.start, node.end)
+    const nth = value.slice(0, index).split(needle).length - 1
+    let from = -1
+    for (let i = 0; i <= nth; i++) {
+      from = raw.indexOf(needle, from + 1)
+      if (from < 0) return undefined
+    }
+    return node.start + from
+  }
 
   const base = manifest.importBase.replace(/\/$/, '')
   const byExport = new Map<string, ComponentEntry>()
@@ -351,8 +370,23 @@ export function validateScreen(
     if (!byHex.has(normalizeHex(t.light))) byHex.set(normalizeHex(t.light), t.name)
   }
   for (const t of tokenColors) if (!byHex.has(normalizeHex(t.dark))) byHex.set(normalizeHex(t.dark), t.name)
+  // --fix replaces a hex only when its light value belongs to one token a screen names.
+  const owners = new Map<string, string[]>()
+  for (const t of tokenColors) {
+    if (ALIAS_TOKEN.test(t.name)) continue
+    const hex = normalizeHex(t.light)
+    owners.set(hex, [...(owners.get(hex) ?? []), t.name])
+  }
+  const onlyToken = (hex: string): string | undefined => {
+    if (!/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex)) return undefined
+    const names = owners.get(normalizeHex(hex))
+    return names?.length === 1 ? names[0] : undefined
+  }
 
   const suggestComponent = (name: string): string => {
+    // Fields are named by the native element (rule visible-labels), not by an Atlas component.
+    if (/^(form|field)?label$/i.test(name))
+      return 'Atlas has no Label component: use the native <label htmlFor="field-id"> with the same id on the field.'
     const synonym = SYNONYMS[name.toLowerCase()]
     const hit =
       synonym ??
@@ -371,6 +405,7 @@ export function validateScreen(
   const atlasLocals = new Map<string, string>() // local name → Atlas export
   const declared = new Set<string>() // any other binding in the file
   const reported = new Set<string>() // locals already reported at the import
+  const iconLocals = new Set<string>() // names imported from an icon package
 
   for (const statement of program.body as Node[]) {
     if (statement.type !== 'ImportDeclaration') continue
@@ -388,6 +423,7 @@ export function validateScreen(
       }
     })
     for (const n of named) declared.add(n.local)
+    if (ICON_SOURCE.test(source)) for (const n of named) iconLocals.add(n.local)
 
     // internal-import: Atlas internals or Radix underneath.
     const radix = /^@radix-ui\/react-([a-z-]+)$/.exec(source) ?? (source === 'radix-ui' ? [source, ''] : null)
@@ -400,7 +436,9 @@ export function validateScreen(
       const groups = new Map<ComponentEntry, string[]>()
       for (const n of atlasNames) {
         const c = byExport.get(n.imported as string) as ComponentEntry
-        groups.set(c, [...(groups.get(c) ?? []), n.imported as string])
+        // Keep the local name: `Button as SaveButton` stays `Button as SaveButton`.
+        const name = n.local === n.imported ? n.local : `${n.imported as string} as ${n.local}`
+        groups.set(c, [...(groups.get(c) ?? []), name])
         atlasLocals.set(n.local, n.imported as string)
         declared.delete(n.local)
       }
@@ -412,6 +450,14 @@ export function validateScreen(
         : radixTarget
           ? `${importLine(manifest, radixTarget)} — Atlas wraps Radix with the theme and labels.`
           : `Import from the public path: ${base}/<component>. get_component returns the exact line.`
+      // One answer only when every name is an Atlas export: then the public line replaces the import.
+      const replaceable =
+        !radix &&
+        groups.size > 0 &&
+        atlasNames.length === named.length &&
+        statement.importKind !== 'type' &&
+        typeof statement.start === 'number' &&
+        typeof statement.end === 'number'
       report(
         statement,
         'internal-import',
@@ -419,6 +465,9 @@ export function validateScreen(
           ? `"${source}" is a primitive under Atlas; screens use the Atlas component instead.`
           : `"${source}" is inside Atlas. Internal paths change without notice.`,
         fix,
+        replaceable
+          ? { start: statement.start as number, end: statement.end as number, text: fix }
+          : undefined,
       )
       continue
     }
@@ -491,6 +540,8 @@ export function validateScreen(
   const checkColorString = (value: string, node: Node, context: string, namedToo: boolean) => {
     for (const match of value.matchAll(HEX)) {
       const token = byHex.get(normalizeHex(match[0]))
+      const only = onlyToken(match[0])
+      const start = only ? locate(node, value, match.index, match[0]) : undefined
       report(
         node,
         'hard-coded-color',
@@ -498,6 +549,7 @@ export function validateScreen(
         token
           ? `${match[0]} is the token "${token}": use bg-${token} / text-${token} / border-${token}, or var(--${token}).`
           : 'Use a token class (bg-primary, text-foreground, border-border) or var(--token). list_tokens lists them.',
+        start === undefined ? undefined : { start, end: start + match[0].length, text: `var(--${only})` },
       )
     }
     if (COLOR_FUNCTION.test(value) && !/^\s*var\(/.test(value)) {
@@ -523,7 +575,10 @@ export function validateScreen(
     }
   }
   const checkClasses = (value: string, node: Node) => {
+    let offset = 0
     for (const raw of value.split(/\s+/)) {
+      const index = value.indexOf(raw, offset)
+      offset = index + raw.length
       const cls = raw.replace(/^!/, '').split(':').at(-1) ?? ''
       const palette = PALETTE_CLASS.exec(cls)
       if (palette) {
@@ -540,6 +595,9 @@ export function validateScreen(
         const hex = /#[0-9a-fA-F]{3,8}/.exec(cls)?.[0]
         const token = hex ? byHex.get(normalizeHex(hex)) : undefined
         const utility = cls.split('-[')[0] as string
+        // bg-[#0b5cad] → bg-primary, keeping variants (hover:) and opacity (/50).
+        const only = hex && cls.startsWith(`${utility}-[${hex}]`) ? onlyToken(hex) : undefined
+        const start = only ? locate(node, value, index, raw) : undefined
         report(
           node,
           'hard-coded-color',
@@ -547,9 +605,20 @@ export function validateScreen(
           token
             ? `Use ${utility}-${token}.`
             : 'Use a token class (bg-primary, text-foreground, border-border).',
+          start === undefined
+            ? undefined
+            : { start, end: start + raw.length, text: raw.replace(`-[${hex}]`, `-${only}`) },
         )
       }
     }
+  }
+
+  const atlasNameOf = (opening: Node): string | undefined => {
+    const nameNode = opening.name as Node
+    if (nameNode.type !== 'JSXIdentifier') return undefined
+    const root = nameNode.name as string
+    if (!/^[A-Z]/.test(root) || reported.has(root)) return undefined
+    return atlasLocals.get(root) ?? (!declared.has(root) && byExport.has(root) ? root : undefined)
   }
 
   walk(program, (n) => {
@@ -623,6 +692,19 @@ export function validateScreen(
     else unknownSeen.set(root, { node: n, count: 1 })
   })
 
+  // 4. The usage rules of the manifest that the file alone can show.
+  checkUsageRules(program, {
+    code,
+    atlasName: atlasNameOf,
+    isIcon: (opening) => {
+      const nameNode = opening.name as Node
+      if (nameNode.type !== 'JSXIdentifier') return false
+      const name = nameNode.name as string
+      return name === 'svg' || iconLocals.has(name) || (/Icon$/.test(name) && !atlasNameOf(opening))
+    },
+    report: (node, rule, message, fix) => report(node, rule, message, fix),
+  })
+
   for (const [name, { node, count }] of unknownSeen) {
     report(
       node,
@@ -638,8 +720,38 @@ export function validateScreen(
   )
   const summary = issues.length
     ? `${plural(issues.length, 'issue')}: ${counts.map(([r, n]) => `${n} ${r}`).join(', ')}. Fix them and call validate_screen again.`
-    : '0 issues: tokens only, Atlas components, valid props, public imports.'
-  return { valid: issues.length === 0, issueCount: issues.length, issues, summary }
+    : '0 issues: tokens only, Atlas components, valid props, public imports and the usage rules.'
+  return { result: { valid: issues.length === 0, issueCount: issues.length, issues, summary }, edits }
+}
+
+export interface FixResult {
+  /** The file with every single-answer fix applied. */
+  code: string
+  /** The issues --fix resolved, with their lines in the original file. */
+  fixed: Issue[]
+  /** validate_screen on the original file, before any fix. */
+  before: ValidationResult
+  /** validate_screen on the fixed file: what is left for the agent. */
+  after: ValidationResult
+}
+
+/**
+ * --fix: applies only the fixes with one answer (a hex equal to one token, an internal Atlas
+ * import with its public line). Everything else stays a suggestion in `after`.
+ */
+export function fixScreen(code: string, manifest: Manifest, tokenColors: TokenColor[] = []): FixResult {
+  const { result: before, edits } = analyzeScreen(code, manifest, tokenColors)
+  let out = code
+  let limit = Infinity
+  const fixed: Issue[] = []
+  for (const [issue, edit] of [...edits].sort((a, b) => b[1].start - a[1].start)) {
+    if (edit.end > limit) continue // overlaps an edit already made
+    out = out.slice(0, edit.start) + edit.text + out.slice(edit.end)
+    limit = edit.start
+    fixed.push(issue)
+  }
+  fixed.sort((a, b) => a.line - b.line || a.column - b.column)
+  return { code: out, fixed, before, after: validateScreen(out, manifest, tokenColors) }
 }
 
 function rootOf(node: Node): string | undefined {
@@ -652,18 +764,4 @@ function markJsx(node: Node) {
   walk(node, (n) => {
     if (n.type === 'CallExpression') (n as { _inJsx?: boolean })._inJsx = true
   })
-}
-
-/** The static string of a JSX attribute value: "x", {"x"} or {`x`}; undefined if dynamic. */
-function literalOf(value: Node | null): string | undefined {
-  if (!value) return undefined
-  if (value.type === 'StringLiteral') return value.value as string
-  if (value.type === 'JSXExpressionContainer') {
-    const e = value.expression as Node
-    if (e.type === 'StringLiteral') return e.value as string
-    if (e.type === 'TemplateLiteral' && (e.expressions as Node[]).length === 0) {
-      return ((e.quasis as Node[])[0]?.value as { cooked?: string } | undefined)?.cooked ?? undefined
-    }
-  }
-  return undefined
 }

@@ -39,12 +39,27 @@ describe('validate_screen · the canonical diff', () => {
       valid: true,
       issueCount: 0,
       issues: [],
-      summary: '0 issues: tokens only, Atlas components, valid props, public imports.',
+      summary: '0 issues: tokens only, Atlas components, valid props, public imports and the usage rules.',
     })
   })
 
-  it('exposes exactly the four public rule ids', () => {
-    expect(RULE_IDS).toEqual(['hard-coded-color', 'unknown-component', 'invalid-prop', 'internal-import'])
+  it('exposes the four checks of 0.1.0, then the eight usage rules, with the manifest ids', () => {
+    expect(RULE_IDS).toEqual([
+      'hard-coded-color',
+      'unknown-component',
+      'invalid-prop',
+      'internal-import',
+      'one-primary-action',
+      'status-color-icon-text',
+      'visible-labels',
+      'confirm-destructive',
+      'borders-not-shadows',
+      'no-pills',
+      'amber-means-example',
+      'labels-say-what-happens',
+    ])
+    const manifestRules = data.manifest.rules.map((r) => r.id)
+    for (const id of RULE_IDS.slice(4)) expect(manifestRules).toContain(id)
   })
 })
 
@@ -115,6 +130,14 @@ describe('unknown-component', () => {
       "Atlas has no Modal (used 2 times), and this file doesn't define or import it.",
     )
     expect(issue?.fix).toContain('Use Dialog:')
+  })
+
+  it('points the names agents use for the 0.3.0 components to them', () => {
+    const fixes = (tag: string) => check(file(`    <${tag} />`)).issues.map((i) => i.fix)
+    expect(fixes('SegmentedControl')[0]).toContain('Use ToggleGroup:')
+    expect(fixes('Accordion')[0]).toContain('Use Collapsible:')
+    expect(fixes('ScrollView')[0]).toContain('Use ScrollArea:')
+    expect(fixes('Breadcrumbs')[0]).toContain('Use Breadcrumb:')
   })
 
   it('accepts components the file defines, imports from elsewhere or receives as props', () => {
@@ -204,6 +227,22 @@ export const S = () => <Button>Save order</Button>
         'import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription, DialogClose } from "@/components/ui/dialog" — Atlas wraps Radix with the theme and labels.',
       ],
     ])
+  })
+})
+
+describe('internal-import of the 0.3.0 primitives', () => {
+  it.each([
+    ['checkbox', 'Checkbox'],
+    ['toggle-group', 'ToggleGroup'],
+    ['hover-card', 'HoverCard'],
+    ['collapsible', 'Collapsible'],
+    ['scroll-area', 'ScrollArea'],
+    ['progress', 'Progress'],
+  ])('sends @radix-ui/react-%s to the Atlas %s', (pkg, name) => {
+    const code = `import * as Primitive from "@radix-ui/react-${pkg}"\nexport const S = () => <Primitive.Root />\n`
+    const [issue] = check(code).issues
+    expect(issue?.rule).toBe('internal-import')
+    expect(issue?.fix).toMatch(new RegExp(`^import \\{ ${name}\\b`))
   })
 })
 

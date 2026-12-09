@@ -1,0 +1,52 @@
+{
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "claudeCode": "2.1.332 (Claude Code)",
+  "atlasVersion": "0.4.0",
+  "promptVersion": "c2aef0d8",
+  "cases": 20,
+  "runsPerCase": 3,
+  "budgetUsd": 5,
+  "totalCostUsd": 0.986,
+  "stoppedEarly": false,
+  "variants": [
+    {
+      "variant": "mcp",
+      "sessions": 60,
+      "selfCheckSkippedPercent": 3.3,
+      "neverSelfCheckedPercent": 0,
+      "uncheckedPercent": 3.3,
+      "hookBlockedPercent": 0,
+      "endedBlockedPercent": 0,
+      "validPercent": 100,
+      "issuesPerScreen": 0,
+      "selfChecksPerSession": 1.03,
+      "costPerSessionUsd": 0.008,
+      "turnsPerSession": 11.7,
+      "stdDev": {
+        "validPercent": 0,
+        "uncheckedPercent": 5.8,
+        "selfCheckSkippedPercent": 5.8
+      }
+    },
+    {
+      "variant": "mcp-hook",
+      "sessions": 60,
+      "selfCheckSkippedPercent": 6.7,
+      "neverSelfCheckedPercent": 0,
+      "uncheckedPercent": 0,
+      "hookBlockedPercent": 5,
+      "endedBlockedPercent": 0,
+      "validPercent": 100,
+      "issuesPerScreen": 0,
+      "selfChecksPerSession": 1.05,
+      "costPerSessionUsd": 0.0084,
+      "turnsPerSession": 12.4,
+      "stdDev": {
+        "validPercent": 0,
+        "uncheckedPercent": 0,
+        "selfCheckSkippedPercent": 2.9
+      }
+    }
+  ]
+}

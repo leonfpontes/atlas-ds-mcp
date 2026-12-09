@@ -12,12 +12,15 @@ const raw = JSON.parse(
 )
 
 describe('component manifest', () => {
-  it('covers exactly the components the evaluation cases expect', () => {
+  it('has every component the evaluation cases expect', () => {
+    // The 20 cases of the 0.1.0 scoreboard stay as they are; components added later (Textarea,
+    // Skeleton, Progress in 0.2.0) only have to exist, not appear in a case.
     const cases = JSON.parse(readFileSync(new URL('../../evals/cases.json', import.meta.url), 'utf8')) as {
       expectedComponents: string[]
     }[]
     const expected = new Set(cases.flatMap((c) => c.expectedComponents))
-    expect(manifest.components.map((c) => c.name).sort()).toEqual([...expected].sort())
+    const names = new Set(manifest.components.map((c) => c.name))
+    expect([...expected].filter((n) => !names.has(n))).toEqual([])
   })
 
   it('gives every enum prop its values, and the values include the default', () => {
@@ -35,7 +38,13 @@ describe('component manifest', () => {
     for (const c of manifest.components) {
       const imports = manifest.components.map((x) => importLine(manifest, x)).join('\n')
       for (const e of c.examples) {
-        const code = `${imports}\nimport { toast } from "sonner"\nimport { Copy, TriangleAlert } from "lucide-react"\nexport function Example({ open, setOpen }) {\n  return (\n    <>\n${e.code.replace(/^\/\/.*$/gm, '')}\n    </>\n  )\n}\n`
+        // The lucide icons the example draws, imported as the agent's file would.
+        const icons = [
+          ...new Set(['Copy', 'TriangleAlert', ...(e.code.match(/(?<=<)[A-Z]\w+(?=\s*\/>)/g) ?? [])]),
+        ]
+          .filter((n) => !manifest.components.some((x) => x.exports.includes(n)))
+          .join(', ')
+        const code = `${imports}\nimport { toast } from "sonner"\nimport { ${icons} } from "lucide-react"\nexport function Example({ open, setOpen }) {\n  return (\n    <>\n${e.code.replace(/^\/\/.*$/gm, '')}\n    </>\n  )\n}\n`
         const result = validateScreen(code, manifest)
         expect(result.issues, `${c.name} · ${e.title}`).toEqual([])
       }

@@ -15,7 +15,7 @@ flowchart LR
 | Folder            | What it has                                                                                                                                                              |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `packages/tokens` | `@leonfpontes/atlas-tokens`: `tokens.json` (DTCG), the helpers to read it and the build of `tokens.css` and `theme.css`                                                  |
-| `packages/ui`     | `@leonfpontes/atlas-ui`: the 13 shadcn/ui components with the Atlas theme, `styles.css`, the component manifest and the Storybook (its build writes `storybook-static/`) |
+| `packages/ui`     | `@leonfpontes/atlas-ui`: the 22 shadcn/ui components with the Atlas theme, `styles.css`, the component manifest and the Storybook (its build writes `storybook-static/`) |
 | `mcp`             | `@leonfpontes/design-system-mcp`: the MCP server, stdio and HTTP ([API](API.md))                                                                                         |
 | `evals`           | `atlas-evals` (private): cases, harness, prompts and the results the site and README read                                                                                |
 | `site`            | `atlas-site` (private, Vite): How it works, 404, share images and demo; its build copies the Storybook to `/storybook/`                                                  |
@@ -42,5 +42,5 @@ Types, routes and formats the parts exchange. If one changes here, the doc chang
 | MCP over HTTP: a Fetch handler that answers on any path                                                                                                                                                                                                                                            | `mcp/src/http.ts` (`createHttpHandler`)              | —                                               | the serverless function             |
 | MCP over stdio: `npx @leonfpontes/design-system-mcp`                                                                                                                                                                                                                                               | `mcp/src/stdio.ts`                                   | —                                               | Claude Code, Claude Desktop, Cursor |
 
-`validate_screen` rule ids are fixed ([ADR 0003](adr/0003-validate-screen.md)): `hard-coded-color`, `unknown-component`, `invalid-prop`,
-`internal-import` (`ISSUE_KINDS` in `evals/src/contracts.ts`); the MCP tool reports the same four.
+`validate_screen` rule ids are public ([ADR 0003](adr/0003-validate-screen.md), [ADR 0006](adr/0006-usage-rules-and-fix.md)): `hard-coded-color`, `unknown-component`, `invalid-prop`,
+`internal-import`, and the 8 usage rules under the manifest's ids (`RULE_IDS` in `mcp/src/validate.ts`, equal to `ISSUE_KINDS` in `evals/src/contracts.ts`). The usage rules live in `mcp/src/usage-rules.ts`; `validate --fix` uses the same pass (`analyzeScreen`) and applies only the edits with one answer.

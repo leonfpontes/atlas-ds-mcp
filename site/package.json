@@ -16,7 +16,7 @@
   "dependencies": {
     "@leonfpontes/atlas-tokens": "workspace:*",
     "@leonfpontes/atlas-ui": "workspace:*",
-    "lucide-react": "1.80.0",
+    "lucide-react": "1.84.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -33,7 +33,7 @@
     "axe-core": "4.14.1",
     "jsdom": "31.0.1",
     "tailwindcss": "4.3.5",
-    "vite": "8.3.8",
+    "vite": "8.4.1",
     "vitest": "5.1.2"
   }
 }
